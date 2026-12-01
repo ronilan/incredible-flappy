@@ -62,6 +62,7 @@ pub fn build() -> Rectangle<State> {
     let pavement = Pavement::<State>::new(PavementOptions {
         background: theme::PAVEMENT_BASE,
         width: SCREEN_WIDTH,
+        step: theme::PAVEMENT_STEP,
     });
     pavement.x(0).y(16 + 5);
     splash.add(pavement);

@@ -3,8 +3,6 @@ use incredible_elements::{FillKind, Rectangle};
 use incredible_helpers_styling::*;
 use incredible_macros_decl::element;
 
-use crate::ui::theme;
-
 pub const PAVEMENT_WIDTH: usize = 81;
 pub const PAVEMENT_HEIGHT: usize = 1;
 
@@ -12,13 +10,16 @@ pub const PAVEMENT_HEIGHT: usize = 1;
 pub struct PavementOptions {
     pub background: u8,
     pub width: usize,
+    /// Delta added to `background` for the alternating stripe columns.
+    pub step: u8,
 }
 
 impl Default for PavementOptions {
     fn default() -> Self {
         Self {
-            background: theme::PAVEMENT_BASE,
+            background: 0,
             width: PAVEMENT_WIDTH,
+            step: 0,
         }
     }
 }
@@ -42,7 +43,7 @@ impl<S: Clone + PartialEq> Pavement<S> {
             let bg = if i % 2 == 0 {
                 el.options.background
             } else {
-                el.options.background + theme::PAVEMENT_STEP
+                el.options.background + el.options.step
             };
             let block = Rectangle::<S>::new();
             block

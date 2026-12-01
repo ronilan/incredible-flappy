@@ -22,7 +22,7 @@ use crate::ui::elements::{
 };
 
 use crate::ui::state::{SelectedGame, palette_for};
-use crate::ui::theme::{GET_READY_BACKGROUND, SPARKLE_COLOR, STOPLIGHT_DIM, STOPLIGHT_LIT, TITLE_BACKGROUND, TITLE_TEXT, score_panel_background};
+use crate::ui::theme::{GET_READY_BACKGROUND, PAVEMENT_STEP, SPARKLE_COLOR, STOPLIGHT_DIM, STOPLIGHT_LIT, TITLE_BACKGROUND, TITLE_TEXT, score_panel_background};
 
 pub const GAME_WIDTH: usize = 80;
 pub const GAME_HEIGHT: usize = 24;
@@ -934,6 +934,7 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         let pavement = Pavement::<S>::new(PavementOptions {
             background: palette_for(&self.internal_state.kind.get()).pipe_base,
             width: PAVEMENT_WIDTH,
+            step: PAVEMENT_STEP,
         });
         pavement.x(0).y(GAME_GROUND_Y + 5);
         self.add(pavement);
