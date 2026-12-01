@@ -1,7 +1,7 @@
 use incredible::*;
 
 use crate::ui::state::State;
-use crate::ui::elements::{Game, GameOptions};
+use crate::ui::shared::{Game, GameOptions};
 
 /// Builds a whole game screen with the given handle.
 pub fn build_as(handle: &str) -> Game<State> {

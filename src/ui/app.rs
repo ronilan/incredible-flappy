@@ -7,6 +7,7 @@ use incredible_helpers_layout::*;
 
 use crate::settings;
 use crate::ui::elements;
+use crate::ui::shared;
 use crate::ui::screens;
 use crate::ui::state::{Phase, SelectedGame, State};
 use crate::ui::theme;
@@ -163,7 +164,7 @@ fn cycle_game_focus(el: &App<State>, state: &State) {
 }
 
 /// Sets game focus on one game: play on, back off, or the reverse.
-fn set_game_focus(game: &elements::Game<State>, play: bool) {
+fn set_game_focus(game: &shared::Game<State>, play: bool) {
     for btn in game.elements.dcot_w::<Button<State>, _>(|e| {
         e.get_handle() == "back_button" || e.get_handle() == "play_button"
     }) {
@@ -332,21 +333,21 @@ pub fn transition(phase: &Phase, key: &Key) -> Option<Phase> {
 
 /// Games of the selected screen: three independent clones,
 /// each a direct app child under its own handle.
-fn selected_games(el: &App<State>, state: &State) -> Vec<Rc<elements::Game<State>>> {
+fn selected_games(el: &App<State>, state: &State) -> Vec<Rc<shared::Game<State>>> {
     let handle = match state.selected {
         SelectedGame::Classic => "game",
         SelectedGame::Busy => "busy_game",
         SelectedGame::Invaders => "invaders_game",
     };
     el.elements
-        .cot::<elements::Game<State>>()
+        .cot::<shared::Game<State>>()
         .into_iter()
         .filter(|g| g.get_handle() == handle)
         .collect()
 }
 
 /// Drives one game from app state: sim flags, kitty, score and creatures.
-fn drive_game(game: &elements::Game<State>, state: &State) {
+fn drive_game(game: &shared::Game<State>, state: &State) {
     match state.phase {
         Phase::Ready => {
             game.set_kind(state.selected);
@@ -767,23 +768,23 @@ pub fn build() -> App<State> {
         }
         for rect in el
             .elements
-            .dcot_w::<elements::Game<State>, _>(|e| e.get_handle() == "game")
+            .dcot_w::<shared::Game<State>, _>(|e| e.get_handle() == "game")
         {
             rect.showed(!is_splash && classic);
         }
         for rect in el
             .elements
-            .dcot_w::<elements::Game<State>, _>(|e| e.get_handle() == "busy_game")
+            .dcot_w::<shared::Game<State>, _>(|e| e.get_handle() == "busy_game")
         {
             rect.showed(!is_splash && busy);
         }
         for rect in el
             .elements
-            .dcot_w::<elements::Game<State>, _>(|e| e.get_handle() == "invaders_game")
+            .dcot_w::<shared::Game<State>, _>(|e| e.get_handle() == "invaders_game")
         {
             rect.showed(!is_splash && !classic && !busy);
         }
-        for game in el.elements.cot::<elements::Game<State>>() {
+        for game in el.elements.cot::<shared::Game<State>>() {
             let handle = game.get_handle();
             let mine = (handle == "game" && classic)
                 || (handle == "busy_game" && busy)
