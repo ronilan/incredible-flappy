@@ -2,6 +2,7 @@ use incredible::*;
 use incredible_elements::{FrameKind, FrameStyle, FramedText, Label, LabelOptions};
 use incredible_helpers_styling::*;
 
+use crate::settings;
 use crate::ui::app::SCREEN_WIDTH;
 use crate::ui::state::State;
 use crate::ui::state::SelectedGame;
@@ -42,7 +43,7 @@ pub fn build_kitty_hint() -> Label<State> {
     label.on_mouse(|_el, state, event| {
         if matches!(event.mouse, Mouse::Click) && Platform::output_provider().images() {
             state.kitty = !state.kitty;
-            crate::settings::persist_now(state);
+            settings::persist_now(state);
         }
     });
     label
