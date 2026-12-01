@@ -5,32 +5,24 @@ use incredible_elements::{Label, LabelOptions};
 use incredible_helpers_styling::*;
 use incredible_macros_decl::element;
 
-use crate::ui::theme;
-
 #[derive(Clone, Debug)]
 pub struct StoplightState {
     pub lit: Cell<u8>,
-    pub lit_color: Cell<u8>,
-}
-
-impl Default for StoplightState {
-    fn default() -> Self {
-        Self {
-            lit: Cell::new(0),
-            lit_color: Cell::new(theme::STOPLIGHT_LIT),
-        }
-    }
 }
 
 element! {
   pub struct Stoplight<S> {
-      internal_state: StoplightState = StoplightState::default(),
+      internal_state: StoplightState = StoplightState { lit: Cell::new(0) },
+      lit_color: Cell<u8> = Cell::new(0),
+      dim_color: Cell<u8> = Cell::new(0),
   }
 }
 
 impl<S: Clone + PartialEq> Stoplight<S> {
-    pub fn new() -> Self {
+    pub fn new(lit_color: u8, dim_color: u8) -> Self {
         let el = Self::blank();
+        el.lit_color.set(lit_color);
+        el.dim_color.set(dim_color);
         el.handle("stoplight");
         el.refresh();
         el
@@ -45,9 +37,9 @@ impl<S: Clone + PartialEq> Stoplight<S> {
             let cell = Label::<S>::new(LabelOptions::default());
             cell.text(if i < lit { "●" } else { "○" });
             cell.color(Some(Color::Ansi(if i < lit {
-                self.internal_state.lit_color.get()
+                self.lit_color.get()
             } else {
-                theme::STOPLIGHT_DIM
+                self.dim_color.get()
             })));
             cell.x(i as isize * 2).y(0);
             cell.capture(Capture::all()).fused(true);
@@ -56,9 +48,7 @@ impl<S: Clone + PartialEq> Stoplight<S> {
         self.look(Look::from((5, 1, ' ')));
         self.draw();
     }
-}
 
-impl<S: Clone + PartialEq> Stoplight<S> {
     /// Sets how many of the three cells burn green.
     pub fn set_lit(&self, lit: u8) -> &Self {
         self.internal_state.lit.set(lit.min(3));
@@ -68,7 +58,14 @@ impl<S: Clone + PartialEq> Stoplight<S> {
 
     /// Swaps the lit color, e.g. on palette changes.
     pub fn set_lit_color(&self, lit_color: u8) -> &Self {
-        self.internal_state.lit_color.set(lit_color);
+        self.lit_color.set(lit_color);
+        self.refresh();
+        self
+    }
+
+    /// Swaps the dim color.
+    pub fn set_dim_color(&self, dim_color: u8) -> &Self {
+        self.dim_color.set(dim_color);
         self.refresh();
         self
     }
@@ -76,6 +73,6 @@ impl<S: Clone + PartialEq> Stoplight<S> {
 
 impl<S: Clone + PartialEq> Default for Stoplight<S> {
     fn default() -> Self {
-        Self::new()
+        Self::new(0, 0)
     }
 }

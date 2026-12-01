@@ -22,7 +22,7 @@ use crate::ui::elements::{
 };
 
 use crate::ui::state::{SelectedGame, palette_for};
-use crate::ui::theme::{GET_READY_BACKGROUND, SPARKLE_COLOR, TITLE_BACKGROUND, TITLE_TEXT, score_panel_background};
+use crate::ui::theme::{GET_READY_BACKGROUND, SPARKLE_COLOR, STOPLIGHT_DIM, STOPLIGHT_LIT, TITLE_BACKGROUND, TITLE_TEXT, score_panel_background};
 
 pub const GAME_WIDTH: usize = 80;
 pub const GAME_HEIGHT: usize = 24;
@@ -240,7 +240,7 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         el.add(score);
 
         // Countdown stoplight, center screen. Shown in Ready only.
-        let stoplight = Stoplight::<S>::default();
+        let stoplight = Stoplight::<S>::new(STOPLIGHT_LIT, STOPLIGHT_DIM);
         stoplight.set_lit(1);
         stoplight.handle("stoplight");
         stoplight.showed(false);
