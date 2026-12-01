@@ -2,8 +2,6 @@ use incredible::*;
 use incredible_helpers_styling::*;
 use incredible_macros_decl::element;
 
-use crate::ui::theme;
-
 pub const FLOOR_WIDTH: usize = 80;
 pub const FLOOR_HEIGHT: usize = 2;
 
@@ -12,15 +10,9 @@ pub struct FloorOptions {
     pub background: u8,
 }
 
-impl Default for FloorOptions {
-    fn default() -> Self {
-        Self { background: theme::FLOOR_BACKGROUND }
-    }
-}
-
 element! {
   pub struct Floor<S> {
-      options: FloorOptions = FloorOptions::default(),
+      options: FloorOptions = FloorOptions { background: 0 },
   }
 }
 
@@ -33,13 +25,12 @@ impl<S: Clone + PartialEq> Floor<S> {
             .background(Some(Color::Ansi(el.options.background)))
             .handle("floor");
 
-
         el
     }
 }
 
 impl<S: Clone + PartialEq> Default for Floor<S> {
     fn default() -> Self {
-        Self::new(FloorOptions::default())
+        Self::new(FloorOptions { background: 0 })
     }
 }
