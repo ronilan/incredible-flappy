@@ -5,7 +5,7 @@ use incredible::*;
 use incredible_elements::{Button, Image};
 use incredible_helpers_layout::*;
 use incredible_helpers_styling::*;
-use crate::ui::elements::{BoxedTextFont, BoxedTextFontOptions};
+use crate::ui::elements::{BoxedTextFont, BoxedTextFontOptions, SparkleOptions};
 use incredible_macros_decl::element;
 use rand::Rng;
 use rand::rng;
@@ -20,6 +20,9 @@ use crate::ui::elements::{
     FlyingBird, FlyingCat, ImageButton, ImageButtonKind, ImageButtonOptions, PAVEMENT_WIDTH, Pavement, PavementOptions, Scenery, SceneryOptions, Score, U16Image,
     SCORE_PANEL_PARK_Y, SCORE_PANEL_WIDTH, SCORE_PANEL_REST_Y, ScorePanel, Sparkle, Stoplight,
 };
+
+use crate::ui::state::{SelectedGame, palette_for};
+use crate::ui::theme::{GET_READY_BACKGROUND, SPARKLE_COLOR, TITLE_BACKGROUND, TITLE_TEXT, score_panel_background};
 
 pub const GAME_WIDTH: usize = 80;
 pub const GAME_HEIGHT: usize = 24;
@@ -53,7 +56,7 @@ pub struct GameOptions {
     pub interval_ms: u128,
     pub spawn_gap: usize,
     pub physics: BirdPhysics,
-    pub kind: crate::ui::state::SelectedGame,
+    pub kind: SelectedGame,
     pub handle: String,
 }
 
@@ -63,7 +66,7 @@ impl Default for GameOptions {
             interval_ms: 100,
             spawn_gap: 30,
             physics: BirdPhysics::default(),
-            kind: crate::ui::state::SelectedGame::Classic,
+            kind: SelectedGame::Classic,
             handle: "game".to_string(),
         }
     }
@@ -107,7 +110,7 @@ element! {
 pub struct GameState {
     pub running: Cell<bool>,
     pub spawning: Cell<bool>,
-    pub kind: Cell<crate::ui::state::SelectedGame>,
+    pub kind: Cell<SelectedGame>,
     pub kitty: Cell<bool>,
     pub distance: Cell<usize>,
     pub bird_y: Cell<f32>,
@@ -122,7 +125,7 @@ impl Default for GameState {
         Self {
             running: Cell::new(false),
             spawning: Cell::new(false),
-            kind: Cell::new(crate::ui::state::SelectedGame::Classic),
+            kind: Cell::new(SelectedGame::Classic),
             kitty: Cell::new(false),
             distance: Cell::new(0),
             bird_y: Cell::new(10.0),
@@ -141,7 +144,7 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         el.internal_state.kind.set(el.options.kind);
 
         el.look(Look::from((GAME_WIDTH, GAME_HEIGHT, ' ')))
-            .background(Some(Color::Ansi(crate::ui::state::palette_for(&el.options.kind).sky)))
+            .background(Some(Color::Ansi(palette_for(&el.options.kind).sky)))
             .handle(el.options.handle.clone());
 
         let flying_bird = FlyingBird::<S>::default();
@@ -265,8 +268,8 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         el.add(panel);
 
         let ready = BoxedTextFont::<S>::new(BoxedTextFontOptions {
-            background: crate::ui::theme::GET_READY_BACKGROUND,
-            foreground: crate::ui::theme::TITLE_TEXT,
+            background: GET_READY_BACKGROUND,
+            foreground: TITLE_TEXT,
         });
         ready.text("Get Ready");
         ready
@@ -279,8 +282,8 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         el.add(ready);
 
         let over = BoxedTextFont::<S>::new(BoxedTextFontOptions {
-            background: crate::ui::theme::TITLE_BACKGROUND,
-            foreground: crate::ui::theme::TITLE_TEXT,
+            background: TITLE_BACKGROUND,
+            foreground: TITLE_TEXT,
         });
         over.text("Game Over");
         over
@@ -375,18 +378,18 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
             panel.background(if kitty {
                 None
             } else {
-                Some(crate::ui::theme::score_panel_background())
+                Some(score_panel_background())
             });
         }
         self
     }
 
     /// Switches the game kind. Sky applies now, rest on next reset/spawn.
-    pub fn set_kind(&self, kind: crate::ui::state::SelectedGame) -> &Self {
+    pub fn set_kind(&self, kind: SelectedGame) -> &Self {
         self.internal_state.kind.set(kind);
-        self.background(Some(Color::Ansi(crate::ui::state::palette_for(&kind).sky)));
+        self.background(Some(Color::Ansi(palette_for(&kind).sky)));
         for light in self.elements.cot::<Stoplight<S>>() {
-            light.set_lit_color(crate::ui::state::palette_for(&kind).pipe_base);
+            light.set_lit_color(palette_for(&kind).pipe_base);
         }
         self
     }
@@ -502,7 +505,7 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
     pub fn shoot(&self) -> &Self {
         if !matches!(
             self.internal_state.kind.get(),
-            crate::ui::state::SelectedGame::Invaders
+            SelectedGame::Invaders
         ) || self.internal_state.dying.get()
         {
             return self;
@@ -604,7 +607,7 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         let color = self
             .perched_bud()
             .map(|bud| bud.base_color())
-            .unwrap_or(crate::ui::theme::SPARKLE_COLOR);
+            .unwrap_or(SPARKLE_COLOR);
         let fx = flier.get_x() - self.get_x();
         let fy = flier.get_y() - self.get_y();
         let h = flier.visual().look.height() as isize;
@@ -613,7 +616,7 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
             let dx = -1 - rng().random_range(0..4) as isize;
             let dy = rng().random_range(-1..h as i32 + 1) as isize;
             let sparkle: Rc<dyn ElementTrait<S>> =
-                Rc::new(Sparkle::<S>::new(crate::ui::elements::SparkleOptions {
+                Rc::new(Sparkle::<S>::new(SparkleOptions {
                     color,
                 }));
             sparkle.x(fx + dx).y(fy + dy);
@@ -922,14 +925,14 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
     /// Static ground tile plus one scrolling pavement marquee.
     fn add_ground(&self) {
         let tile = Scenery::<S>::new(SceneryOptions {
-            floor_background: crate::ui::state::palette_for(&self.internal_state.kind.get()).floor,
-            bush_background: crate::ui::state::palette_for(&self.internal_state.kind.get()).bush_bg,
-            bush_color: crate::ui::state::palette_for(&self.internal_state.kind.get()).bush_color,
+            floor_background: palette_for(&self.internal_state.kind.get()).floor,
+            bush_background: palette_for(&self.internal_state.kind.get()).bush_bg,
+            bush_color: palette_for(&self.internal_state.kind.get()).bush_color,
         });
         tile.x(0).y(GAME_GROUND_Y);
         self.add(tile);
         let pavement = Pavement::<S>::new(PavementOptions {
-            background: crate::ui::state::palette_for(&self.internal_state.kind.get()).pipe_base,
+            background: palette_for(&self.internal_state.kind.get()).pipe_base,
             width: PAVEMENT_WIDTH,
         });
         pavement.x(0).y(GAME_GROUND_Y + 5);
@@ -981,7 +984,7 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
     /// Busy games swap the duo for a flower half the time,
     /// invaders games for an alien.
     fn spawn_obstacle_at(&self, x: isize) {
-        if matches!(self.internal_state.kind.get(), crate::ui::state::SelectedGame::Busy)
+        if matches!(self.internal_state.kind.get(), SelectedGame::Busy)
             && rng().random_bool(0.5)
         {
             self.spawn_flower_at(x);
@@ -989,7 +992,7 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         }
         if matches!(
             self.internal_state.kind.get(),
-            crate::ui::state::SelectedGame::Invaders
+            SelectedGame::Invaders
         ) && rng().random_bool(0.5)
         {
             self.spawn_alien_at(x);
@@ -1005,20 +1008,20 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         let bottom_height = GAME_GROUND_TOP_ROW - (top_height + 1 + GAME_GAP_ROWS + 1) + 1;
 
         let top_pipe = Pipe::<S>::new(PipeOptions {
-            background: crate::ui::state::palette_for(&self.internal_state.kind.get()).pipe_base,
+            background: palette_for(&self.internal_state.kind.get()).pipe_base,
             height: top_height as usize,
         });
         top_pipe.x(x).y(0);
         self.add(top_pipe);
 
         let top_bushing = Bushing::<S>::new(BushingOptions {
-            background: crate::ui::state::palette_for(&self.internal_state.kind.get()).pipe_base,
+            background: palette_for(&self.internal_state.kind.get()).pipe_base,
         });
         top_bushing.x(x - 1).y(top_height);
         self.add(top_bushing);
 
         let bottom_bushing = Bushing::<S>::new(BushingOptions {
-            background: crate::ui::state::palette_for(&self.internal_state.kind.get()).pipe_base,
+            background: palette_for(&self.internal_state.kind.get()).pipe_base,
         });
         bottom_bushing
             .x(x - 1)
@@ -1026,7 +1029,7 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         self.add(bottom_bushing);
 
         let bottom_pipe = Pipe::<S>::new(PipeOptions {
-            background: crate::ui::state::palette_for(&self.internal_state.kind.get()).pipe_base,
+            background: palette_for(&self.internal_state.kind.get()).pipe_base,
             height: bottom_height as usize,
         });
         bottom_pipe
