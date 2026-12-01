@@ -4,8 +4,6 @@ use incredible_macros_decl::element;
 use rand::Rng;
 use rand::rng;
 
-use crate::ui::theme;
-
 /// Fill character for a bush by column index:
 /// `(index % 3) ? '.' : ((index % 4) ? '`' : '^')`.
 pub fn bush_fill(index: usize) -> char {
@@ -25,19 +23,9 @@ pub struct BushOptions {
     pub color: u8,
 }
 
-impl Default for BushOptions {
-    fn default() -> Self {
-        Self {
-            index: 0,
-            background: theme::BUSH_BACKGROUND,
-            color: theme::BUSH_COLOR,
-        }
-    }
-}
-
 element! {
   pub struct Bush<S> {
-      options: BushOptions = BushOptions::default(),
+      options: BushOptions = BushOptions { index: 0, background: 0, color: 0 },
   }
 }
 
@@ -53,7 +41,6 @@ impl<S: Clone + PartialEq> Bush<S> {
             .background(Some(Color::Ansi(el.options.background)))
             .color(Some(Color::Ansi(el.options.color)))
             .handle("bush");
-
 
         el
     }
