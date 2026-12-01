@@ -17,12 +17,12 @@ use crate::ui::elements::{
     ALIEN_MAX_Y, ALIEN_MIN_Y, Alien, AlienKind, AlienOptions, BULLET_SPEED, BUSHING_WIDTH, Bullet,
     Bushing, BushingOptions, DeadBird,
     DeadCat, Floor, FLOWER_BUD_HEIGHT, FlowerBud, FlowerStem, FlowerStemOptions,
-    FlyingBird, FlyingCat, ImageButton, ImageButtonKind, ImageButtonOptions, PAVEMENT_WIDTH, Pavement, PavementOptions, Scenery, SceneryOptions, Score, U16Image,
+    FlyingBird, FlyingBirdOptions, FlyingCat, ImageButton, ImageButtonKind, ImageButtonOptions, PAVEMENT_WIDTH, Pavement, PavementOptions, Scenery, SceneryOptions, Score, U16Image,
     SCORE_PANEL_PARK_Y, SCORE_PANEL_WIDTH, SCORE_PANEL_REST_Y, ScorePanel, Sparkle, Stoplight,
 };
 
 use crate::ui::state::{SelectedGame, palette_for};
-use crate::ui::theme::{GET_READY_BACKGROUND, PAVEMENT_STEP, SPARKLE_COLOR, STOPLIGHT_DIM, STOPLIGHT_LIT, TITLE_BACKGROUND, TITLE_TEXT, score_panel_background};
+use crate::ui::theme::{BIRD_BELLY_BACKGROUND, BIRD_BODY_BACKGROUND, BIRD_DARK, BIRD_LIGHT, BIRD_WING_BACKGROUND, GET_READY_BACKGROUND, PAVEMENT_STEP, SPARKLE_COLOR, STOPLIGHT_DIM, STOPLIGHT_LIT, TITLE_BACKGROUND, TITLE_TEXT, score_panel_background};
 
 pub const GAME_WIDTH: usize = 80;
 pub const GAME_HEIGHT: usize = 24;
@@ -147,7 +147,14 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
             .background(Some(Color::Ansi(palette_for(&el.options.kind).sky)))
             .handle(el.options.handle.clone());
 
-        let flying_bird = FlyingBird::<S>::default();
+        let flying_bird = FlyingBird::<S>::new(FlyingBirdOptions {
+            background: None,
+            dark: BIRD_DARK,
+            light: BIRD_LIGHT,
+            wing_background: BIRD_WING_BACKGROUND,
+            body_background: BIRD_BODY_BACKGROUND,
+            belly_background: BIRD_BELLY_BACKGROUND,
+        });
         flying_bird.x(BIRD_X).y(el.options.physics.start_y as isize);
         el.add(flying_bird);
 

@@ -3,15 +3,30 @@ use incredible_elements::{FillKind, Rectangle};
 use incredible_helpers_styling::*;
 use incredible_macros_decl::element;
 
-use crate::ui::theme;
-
 pub const FLYING_BIRD_WIDTH: usize = 5;
 pub const FLYING_BIRD_HEIGHT: usize = 2;
 
 #[derive(Clone, Debug)]
-#[derive(Default)]
 pub struct FlyingBirdOptions {
     pub background: Option<u8>,
+    pub dark: u8,
+    pub light: u8,
+    pub wing_background: u8,
+    pub body_background: u8,
+    pub belly_background: u8,
+}
+
+impl Default for FlyingBirdOptions {
+    fn default() -> Self {
+        Self {
+            background: None,
+            dark: 0,
+            light: 0,
+            wing_background: 0,
+            body_background: 0,
+            belly_background: 0,
+        }
+    }
 }
 
 
@@ -37,8 +52,8 @@ impl<S: Clone + PartialEq> FlyingBird<S> {
         eye.width(1)
             .height(1)
             .fill(Some(FillKind::Custom('.')))
-            .color(Some(Color::Ansi(theme::BIRD_DARK)))
-            .background(Some(Color::Ansi(theme::BIRD_LIGHT)))
+            .color(Some(Color::Ansi(el.options.dark)))
+            .background(Some(Color::Ansi(el.options.light)))
             .x(3)
             .y(0);
         el.add(eye);
@@ -48,8 +63,8 @@ impl<S: Clone + PartialEq> FlyingBird<S> {
         wing.width(2)
             .height(1)
             .fill(Some(FillKind::Custom('─')))
-            .color(Some(Color::Ansi(theme::BIRD_DARK)))
-            .background(Some(Color::Ansi(theme::BIRD_WING_BACKGROUND)))
+            .color(Some(Color::Ansi(el.options.dark)))
+            .background(Some(Color::Ansi(el.options.wing_background)))
             .x(3)
             .y(1);
         el.add(wing);
@@ -59,7 +74,7 @@ impl<S: Clone + PartialEq> FlyingBird<S> {
         body.width(3)
             .height(1)
             .fill(Some(FillKind::Custom(' ')))
-            .background(Some(Color::Ansi(theme::BIRD_BODY_BACKGROUND)))
+            .background(Some(Color::Ansi(el.options.body_background)))
             .x(0)
             .y(0);
         el.add(body);
@@ -70,7 +85,7 @@ impl<S: Clone + PartialEq> FlyingBird<S> {
             .width(1)
             .height(1)
             .fill(Some(FillKind::Custom(' ')))
-            .background(Some(Color::Ansi(theme::BIRD_BELLY_BACKGROUND)))
+            .background(Some(Color::Ansi(el.options.belly_background)))
             .x(2)
             .y(1);
         el.add(belly);
@@ -80,8 +95,8 @@ impl<S: Clone + PartialEq> FlyingBird<S> {
         beak.width(2)
             .height(1)
             .fill(Some(FillKind::Custom('>')))
-            .color(Some(Color::Ansi(theme::BIRD_LIGHT)))
-            .background(Some(Color::Ansi(theme::BIRD_BELLY_BACKGROUND)))
+            .color(Some(Color::Ansi(el.options.light)))
+            .background(Some(Color::Ansi(el.options.belly_background)))
             .x(0)
             .y(1);
         el.add(beak);
