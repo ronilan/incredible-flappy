@@ -24,7 +24,7 @@ fn image_button(kind: ImageButtonKind, handle: &str, game: SelectedGame) -> Imag
 
 /// Builds the kitty-mode image twins of the game buttons.
 /// Unpositioned; the composer lays out the row.
-pub(crate) fn build_image_buttons() -> [ImageButton<State>; 3] {
+pub fn build_image_buttons() -> [ImageButton<State>; 3] {
     [
         image_button(ImageButtonKind::Basic, "game_basic_image", SelectedGame::Classic),
         image_button(ImageButtonKind::Graze, "game_graze_image", SelectedGame::Busy),

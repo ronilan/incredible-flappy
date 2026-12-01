@@ -11,7 +11,7 @@ pub const HINT_WIDTH: usize = 28;
 
 /// Builds the bottom info box. Horizontally centered but floating;
 /// the composer sets its row.
-pub(crate) fn build_hint() -> FramedText<State> {
+pub fn build_hint() -> FramedText<State> {
     let hint = FramedText::<State>::default();
     hint.text(game_hint_for(&None))
         .conf_unframed()
@@ -33,7 +33,7 @@ pub(crate) fn build_hint() -> FramedText<State> {
 /// Kitty toggle line above the pavement. White, no background.
 /// Kitty toggle line above the pavement. White, no background.
 /// Clicking toggles kitty mode, same as K.
-pub(crate) fn build_kitty_hint() -> Label<State> {
+pub fn build_kitty_hint() -> Label<State> {
     let label = Label::<State>::new(LabelOptions::default());
     label
         .text("K is for kitty")

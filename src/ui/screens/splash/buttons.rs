@@ -22,7 +22,7 @@ fn game_button(text: &str, handle: &str, game: SelectedGame) -> Button<State> {
 
 /// Builds the three game buttons: BASIC, GRAZE, SHOOT.
 /// Unpositioned; the composer lays out the row.
-pub(crate) fn build_buttons() -> [Button<State>; 3] {
+pub fn build_buttons() -> [Button<State>; 3] {
     [
         game_button("BASIC", "game_basic", SelectedGame::Classic),
         game_button("GRAZE", "game_graze", SelectedGame::Busy),

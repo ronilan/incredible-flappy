@@ -4,7 +4,7 @@ use crate::ui::state::State;
 use crate::ui::elements::{Game, GameOptions};
 
 /// Builds a whole game screen with the given handle.
-pub(crate) fn build_as(handle: &str) -> Game<State> {
+pub fn build_as(handle: &str) -> Game<State> {
     let game = Game::<State>::new(GameOptions {
         handle: handle.to_string(),
         ..Default::default()
@@ -15,6 +15,6 @@ pub(crate) fn build_as(handle: &str) -> Game<State> {
 }
 
 /// Builds the whole game screen.
-pub(crate) fn build() -> Game<State> {
+pub fn build() -> Game<State> {
     build_as("game")
 }

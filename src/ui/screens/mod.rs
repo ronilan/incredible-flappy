@@ -1,2 +1,2 @@
-pub(crate) mod game;
-pub(crate) mod splash;
+pub mod game;
+pub mod splash;

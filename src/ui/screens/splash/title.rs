@@ -9,7 +9,7 @@ fn title_effects(el: &BlockCharsStr<State>) {
 }
 
 /// Builds the Flappy title. Unpositioned; the composer places it.
-pub(crate) fn build_title() -> BlockCharsStr<State> {
+pub fn build_title() -> BlockCharsStr<State> {
     let title = BlockCharsStr::<State>::default();
     title
         .text("Flappy")

@@ -6,7 +6,7 @@ use crate::ui::assets::decode_png;
 
 /// Builds the kitty-mode fluffy title at two thirds of the given
 /// title width. Unpositioned; the composer places it.
-pub(crate) fn build_fluffy(title_w: usize) -> Image<State> {
+pub fn build_fluffy(title_w: usize) -> Image<State> {
     let fluffy = Image::<State>::new();
     fluffy
         .width(title_w * 2 / 3)

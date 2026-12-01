@@ -7,7 +7,7 @@ use crate::ui::theme;
 
 /// Builds the kicker pair: "The " label and "Incredible" link,
 /// arranged side by side from x=0. The composer places the pair.
-pub(crate) fn build_kicker() -> (Label<State>, Link<State>) {
+pub fn build_kicker() -> (Label<State>, Link<State>) {
     let the = Label::<State>::new(LabelOptions::default());
     the.text("The ")
         .color(Some(Color::Ansi(theme::SELECTED_ITEM_COLOR)))

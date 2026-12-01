@@ -16,7 +16,7 @@ use crate::ui::layout::lift_content;
 /// Layout lives here so x/y can be tuned per screen: kicker above
 /// the title, fluffy over it in kitty mode, buttons and their image
 /// twins sharing one row, hint floating near the bottom.
-pub(crate) fn build() -> Rectangle<State> {
+pub fn build() -> Rectangle<State> {
     let splash = Rectangle::<State>::new();
     splash
         .width(SCREEN_WIDTH)

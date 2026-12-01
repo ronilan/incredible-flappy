@@ -1,1 +1,1 @@
-pub(crate) mod game;
+pub mod game;
