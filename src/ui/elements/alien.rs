@@ -1,13 +1,10 @@
 use std::cell::Cell;
 
 use incredible::*;
-use incredible_elements::{Image, Rotator};
+use incredible_elements::{Image, ImageData, Rotator};
 use incredible_macros_decl::element;
 use rand::Rng;
 use rand::rng;
-
-use crate::ui::assets::decode_png;
-use crate::ui::theme;
 
 pub const ALIEN_HEIGHT: usize = 4;
 pub const ALIEN_INTERVAL_MS: u128 = 500;
@@ -84,11 +81,6 @@ const OCTOPUS_B: [&str; 8] = [
     "..X......X..",
 ];
 
-const GROK_PNG: &[u8] = include_bytes!("../../../assets/grok.png");
-const CLAUDE_PNG: &[u8] = include_bytes!("../../../assets/claude.png");
-const GEMINI_PNG: &[u8] = include_bytes!("../../../assets/gemini.png");
-const CHATGPT_PNG: &[u8] = include_bytes!("../../../assets/chatgpt.png");
-
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum AlienKind {
     Crab,
@@ -130,17 +122,6 @@ impl AlienKind {
         }
     }
 
-    fn color(self) -> u8 {
-        match self {
-            AlienKind::Crab => theme::CRAB_COLOR,
-            AlienKind::Squid => theme::SQUID_COLOR,
-            AlienKind::Octopus => theme::OCTOPUS_COLOR,
-            AlienKind::Grok | AlienKind::Claude | AlienKind::Gemini | AlienKind::ChatGpt => {
-                theme::CRAB_COLOR
-            }
-        }
-    }
-
     fn style_name(self) -> &'static str {
         match self {
             AlienKind::Crab => "Crab",
@@ -158,16 +139,6 @@ impl AlienKind {
             AlienKind::Grok | AlienKind::Claude | AlienKind::Gemini | AlienKind::ChatGpt => {
                 (CRAB_A, CRAB_B)
             }
-        }
-    }
-
-    fn png(self) -> Option<&'static [u8]> {
-        match self {
-            AlienKind::Grok => Some(GROK_PNG),
-            AlienKind::Claude => Some(CLAUDE_PNG),
-            AlienKind::Gemini => Some(GEMINI_PNG),
-            AlienKind::ChatGpt => Some(CHATGPT_PNG),
-            AlienKind::Crab | AlienKind::Squid | AlienKind::Octopus => None,
         }
     }
 }
@@ -225,6 +196,8 @@ fn alien_frame(rows: &[&str], color: u8) -> Look {
 pub struct AlienOptions {
     pub kind: AlienKind,
     pub roam: bool,
+    pub color: u8,
+    pub image: Option<ImageData>,
 }
 
 impl Default for AlienOptions {
@@ -232,6 +205,8 @@ impl Default for AlienOptions {
         Self {
             kind: AlienKind::Crab,
             roam: true,
+            color: 0,
+            image: None,
         }
     }
 }
@@ -261,12 +236,12 @@ impl<S: Clone + PartialEq> Alien<S> {
         let mut el = Self::blank();
         el.options = options;
 
-        if let Some(png) = el.options.kind.png() {
+        if let Some(img_data) = el.options.image.clone() {
             // Logo kind: static image, same footprint as the crab.
             let img = Image::<S>::new();
             img.width(el.options.kind.width())
                 .height(ALIEN_HEIGHT)
-                .data(decode_png(png))
+                .data(img_data)
                 .x(el.get_x())
                 .y(el.get_y())
                 .capture(Capture::all())
@@ -286,8 +261,8 @@ impl<S: Clone + PartialEq> Alien<S> {
         let (a, b) = el.options.kind.frames();
         let rot = Rotator::<S>::new();
         rot.frames(vec![
-            alien_frame(&a, el.options.kind.color()),
-            alien_frame(&b, el.options.kind.color()),
+            alien_frame(&a, el.options.color),
+            alien_frame(&b, el.options.color),
         ])
         .interval(ALIEN_INTERVAL_MS)
         .handle("alien_rotator")

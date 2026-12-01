@@ -2,7 +2,7 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use incredible::*;
-use incredible_elements::{Button, Image};
+use incredible_elements::{Button, Image, ImageData};
 use incredible_helpers_layout::*;
 use incredible_helpers_styling::*;
 use crate::ui::elements::{BoxedTextFont, BoxedTextFontOptions, SparkleOptions};
@@ -22,7 +22,7 @@ use crate::ui::elements::{
 };
 
 use crate::ui::state::{SelectedGame, palette_for};
-use crate::ui::theme::{BIRD_BELLY_BACKGROUND, BIRD_BODY_BACKGROUND, BIRD_DARK, BIRD_LIGHT, BIRD_WING_BACKGROUND, GET_READY_BACKGROUND, PAVEMENT_STEP, SPARKLE_COLOR, STOPLIGHT_DIM, STOPLIGHT_LIT, TITLE_BACKGROUND, TITLE_TEXT, score_panel_background};
+use crate::ui::theme::{BIRD_BELLY_BACKGROUND, BIRD_BODY_BACKGROUND, BIRD_DARK, BIRD_LIGHT, BIRD_WING_BACKGROUND, CRAB_COLOR, GET_READY_BACKGROUND, OCTOPUS_COLOR, PAVEMENT_STEP, SQUID_COLOR, SPARKLE_COLOR, STOPLIGHT_DIM, STOPLIGHT_LIT, TITLE_BACKGROUND, TITLE_TEXT, score_panel_background};
 
 pub const GAME_WIDTH: usize = 80;
 pub const GAME_HEIGHT: usize = 24;
@@ -41,6 +41,33 @@ const KITTY_LEEWAY_FRONT: isize = 0;
 const KITTY_LEEWAY_BACK: isize = 4;
 /// Pavement top row in game coordinates: the lethal ground surface.
 const GROUND_SURFACE: f32 = 21.0;
+
+/// Resolves the march color and optional logo image data for an AlienKind.
+/// Kitty logos carry their embedded PNG; classic marchers carry none.
+fn alien_style(kind: AlienKind) -> (u8, Option<ImageData>) {
+    let image = match kind {
+        AlienKind::Grok => Some(decode_png(include_bytes!(
+            "../../../assets/grok.png"
+        ))),
+        AlienKind::Claude => Some(decode_png(include_bytes!(
+            "../../../assets/claude.png"
+        ))),
+        AlienKind::Gemini => Some(decode_png(include_bytes!(
+            "../../../assets/gemini.png"
+        ))),
+        AlienKind::ChatGpt => Some(decode_png(include_bytes!(
+            "../../../assets/chatgpt.png"
+        ))),
+        AlienKind::Crab | AlienKind::Squid | AlienKind::Octopus => None,
+    };
+    let color = match kind {
+        AlienKind::Crab => CRAB_COLOR,
+        AlienKind::Squid => SQUID_COLOR,
+        AlienKind::Octopus => OCTOPUS_COLOR,
+        AlienKind::Grok | AlienKind::Claude | AlienKind::Gemini | AlienKind::ChatGpt => CRAB_COLOR,
+    };
+    (color, image)
+}
 
 /// True when a fall from prev_top to new_top of the given height sweeps
 /// past the ground surface. Discrete overlap misses fast falls that hop
@@ -558,7 +585,13 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
                 .sot_w::<Alien<S>, _>(|a| std::ptr::eq(a as *const _, ptr))
                 .is_some()
             {}
-            let fresh = Alien::<S>::new(AlienOptions { kind, roam });
+            let (color, image) = alien_style(kind);
+            let fresh = Alien::<S>::new(AlienOptions {
+                kind,
+                roam,
+                color,
+                image,
+            });
             fresh.internal_state.dy.set(dy);
             fresh.x(x).y(y);
             self.add(fresh);
@@ -984,7 +1017,15 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
             } else {
                 AlienKind::random()
             };
-            let alien = Alien::<S>::new(AlienOptions { kind, roam: true });
+            let alien = Alien::<S>::new({
+                let (color, image) = alien_style(kind);
+                AlienOptions {
+                    kind,
+                    roam: true,
+                    color,
+                    image,
+                }
+            });
             alien
                 .x(ax)
                 .y(rng().random_range(ALIEN_MIN_Y as i32..=ALIEN_MAX_Y as i32) as isize);
