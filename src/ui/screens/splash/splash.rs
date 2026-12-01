@@ -8,7 +8,7 @@ use crate::ui::state::State;
 use crate::ui::elements::{Pavement, PavementOptions};
 use crate::ui::theme;
 
-use super::{buttons, fluffy, hint, image_buttons, kicker, scenery, title};
+use crate::ui::screens::splash::{buttons, fluffy, hint, image_buttons, kicker, scenery, title};
 use crate::ui::layout::lift_content;
 
 /// Builds the whole splash screen.
