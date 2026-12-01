@@ -1,38 +1,41 @@
 use std::cell::Cell;
 
 use incredible::*;
-use incredible_elements::Image;
+use incredible_elements::{Image, ImageData};
 use incredible_macros_decl::element;
-
-use crate::ui::assets::decode_png;
 
 pub const DIGIT_WIDTH_CELLS: usize = 3;
 pub const DIGIT_HEIGHT_CELLS: usize = 3;
-
-const DIGIT_PNGS: [&[u8]; 10] = [
-    include_bytes!("../../../assets/0.png"),
-    include_bytes!("../../../assets/1.png"),
-    include_bytes!("../../../assets/2.png"),
-    include_bytes!("../../../assets/3.png"),
-    include_bytes!("../../../assets/4.png"),
-    include_bytes!("../../../assets/5.png"),
-    include_bytes!("../../../assets/6.png"),
-    include_bytes!("../../../assets/7.png"),
-    include_bytes!("../../../assets/8.png"),
-    include_bytes!("../../../assets/9.png"),
-];
 
 #[derive(Clone, Debug)]
 pub struct U16ImageOptions {
     pub digit_width: usize,
     pub digit_height: usize,
+    pub digit_images: [ImageData; 10],
 }
 
 impl Default for U16ImageOptions {
     fn default() -> Self {
+        let empty = ImageData {
+            bytes: Vec::new(),
+            width_px: 0,
+            height_px: 0,
+        };
         Self {
             digit_width: DIGIT_WIDTH_CELLS,
             digit_height: DIGIT_HEIGHT_CELLS,
+            digit_images: [
+                empty.clone(),
+                empty.clone(),
+                empty.clone(),
+                empty.clone(),
+                empty.clone(),
+                empty.clone(),
+                empty.clone(),
+                empty.clone(),
+                empty.clone(),
+                empty,
+            ],
         }
     }
 }
@@ -50,8 +53,9 @@ element! {
 }
 
 impl<S: Clone + PartialEq> U16Image<S> {
-    pub fn new() -> Self {
-        let el = Self::blank();
+    pub fn new(options: U16ImageOptions) -> Self {
+        let mut el = Self::blank();
+        el.options = options;
 
         el.internal_on_change(|el, _, _event| {
             el.draw();
@@ -74,9 +78,10 @@ impl<S: Clone + PartialEq> U16Image<S> {
                 self.options.digit_width
             };
             let img = Image::<S>::new();
+            let digit = ch as usize - '0' as usize;
             img.width(w)
                 .height(self.options.digit_height)
-                .data(decode_png(DIGIT_PNGS[ch as usize - '0' as usize]))
+                .data(self.options.digit_images[digit].clone())
                 .x(cursor as isize)
                 .y(0)
                 .capture(Capture::all())
@@ -103,8 +108,4 @@ impl<S: Clone + PartialEq> U16Image<S> {
     }
 }
 
-impl<S: Clone + PartialEq> Default for U16Image<S> {
-    fn default() -> Self {
-        Self::new()
-    }
-}
+

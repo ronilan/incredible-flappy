@@ -17,7 +17,7 @@ use crate::ui::elements::{
     ALIEN_MAX_Y, ALIEN_MIN_Y, Alien, AlienKind, AlienOptions, BULLET_SPEED, BUSHING_WIDTH, Bullet,
     Bushing, BushingOptions, DeadBird, DeadBirdOptions,
     DeadCat, Floor, FLOWER_BUD_HEIGHT, FlowerBud, FlowerStem, FlowerStemOptions,
-    FlyingBird, FlyingBirdOptions, FlyingCat, ImageButton, ImageButtonKind, ImageButtonOptions, PAVEMENT_WIDTH, Pavement, PavementOptions, Scenery, SceneryOptions, Score, U16Image,
+    FlyingBird, FlyingBirdOptions, FlyingCat, ImageButton, ImageButtonKind, ImageButtonOptions, PAVEMENT_WIDTH, Pavement, PavementOptions, Scenery, SceneryOptions, Score, U16Image, U16ImageOptions,
     SCORE_PANEL_PARK_Y, SCORE_PANEL_WIDTH, SCORE_PANEL_REST_Y, ScorePanel, Sparkle, Stoplight,
 };
 
@@ -67,6 +67,22 @@ fn alien_style(kind: AlienKind) -> (u8, Option<ImageData>) {
         AlienKind::Grok | AlienKind::Claude | AlienKind::Gemini | AlienKind::ChatGpt => CRAB_COLOR,
     };
     (color, image)
+}
+
+/// Returns pre-decoded digit images for U16Image.
+fn u16_digit_images() -> [ImageData; 10] {
+    [
+        decode_png(include_bytes!("../../../assets/0.png")),
+        decode_png(include_bytes!("../../../assets/1.png")),
+        decode_png(include_bytes!("../../../assets/2.png")),
+        decode_png(include_bytes!("../../../assets/3.png")),
+        decode_png(include_bytes!("../../../assets/4.png")),
+        decode_png(include_bytes!("../../../assets/5.png")),
+        decode_png(include_bytes!("../../../assets/6.png")),
+        decode_png(include_bytes!("../../../assets/7.png")),
+        decode_png(include_bytes!("../../../assets/8.png")),
+        decode_png(include_bytes!("../../../assets/9.png")),
+    ]
 }
 
 /// True when a fall from prev_top to new_top of the given height sweeps
@@ -284,7 +300,10 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         el.add(stoplight);
 
         // Kitty-mode image score in the same slot.
-        let image_score = U16Image::<S>::default();
+        let image_score = U16Image::<S>::new(U16ImageOptions {
+            digit_images: u16_digit_images(),
+            ..Default::default()
+        });
         image_score
             .x((GAME_WIDTH as isize - image_score.visual.look.width() as isize) / 2)
             .y(1)
