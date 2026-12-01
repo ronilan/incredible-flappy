@@ -510,6 +510,19 @@ fn drive_game(game: &elements::Game<State>, state: &State) {
     }
 }
 
+/// Builds the startup state: persisted settings applied, then kitty
+/// disabled where the platform cannot render images.
+pub fn boot() -> State {
+    let mut state = State::default();
+    settings::apply_to_state(&settings::load(), &mut state);
+    // Kitty needs images; force it off where unsupported. The file
+    // keeps its value for capable terminals.
+    if !Platform::output_provider().images() {
+        state.kitty = false;
+    }
+    state
+}
+
 pub fn build() -> App<State> {
     let app = App::default();
     app.showed(false);
