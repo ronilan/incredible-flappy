@@ -3,15 +3,30 @@ use incredible_elements::{FillKind, Rectangle};
 use incredible_helpers_styling::*;
 use incredible_macros_decl::element;
 
-use crate::ui::theme;
-
 pub const DEAD_BIRD_WIDTH: usize = 2;
 pub const DEAD_BIRD_HEIGHT: usize = 5;
 
 #[derive(Clone, Debug)]
-#[derive(Default)]
 pub struct DeadBirdOptions {
     pub background: Option<u8>,
+    pub dark: u8,
+    pub light: u8,
+    pub wing_background: u8,
+    pub body_background: u8,
+    pub belly_background: u8,
+}
+
+impl Default for DeadBirdOptions {
+    fn default() -> Self {
+        Self {
+            background: None,
+            dark: 0,
+            light: 0,
+            wing_background: 0,
+            body_background: 0,
+            belly_background: 0,
+        }
+    }
 }
 
 
@@ -43,8 +58,8 @@ impl<S: Clone + PartialEq> DeadBird<S> {
         eye.width(1)
             .height(1)
             .fill(Some(FillKind::Custom('x')))
-            .color(Some(Color::Ansi(theme::BIRD_DARK)))
-            .background(Some(Color::Ansi(theme::BIRD_LIGHT)))
+            .color(Some(Color::Ansi(el.options.dark)))
+            .background(Some(Color::Ansi(el.options.light)))
             .x(1)
             .y(2);
         el.add(eye);
@@ -54,8 +69,8 @@ impl<S: Clone + PartialEq> DeadBird<S> {
         tail.width(1)
             .height(2)
             .fill(Some(FillKind::Custom('|')))
-            .color(Some(Color::Ansi(theme::BIRD_DARK)))
-            .background(Some(Color::Ansi(theme::BIRD_WING_BACKGROUND)))
+            .color(Some(Color::Ansi(el.options.dark)))
+            .background(Some(Color::Ansi(el.options.wing_background)))
             .x(0)
             .y(2);
         el.add(tail);
@@ -65,8 +80,8 @@ impl<S: Clone + PartialEq> DeadBird<S> {
         body.width(1)
             .height(2)
             .fill(Some(FillKind::Custom(' ')))
-            .color(Some(Color::Ansi(theme::BIRD_DARK)))
-            .background(Some(Color::Ansi(theme::BIRD_BODY_BACKGROUND)))
+            .color(Some(Color::Ansi(el.options.dark)))
+            .background(Some(Color::Ansi(el.options.body_background)))
             .x(1)
             .y(0);
         el.add(body);
@@ -76,8 +91,8 @@ impl<S: Clone + PartialEq> DeadBird<S> {
         head.width(1)
             .height(2)
             .fill(Some(FillKind::Custom('v')))
-            .color(Some(Color::Ansi(theme::BIRD_LIGHT)))
-            .background(Some(Color::Ansi(theme::BIRD_BELLY_BACKGROUND)))
+            .color(Some(Color::Ansi(el.options.light)))
+            .background(Some(Color::Ansi(el.options.belly_background)))
             .x(0)
             .y(0);
         el.add(head);

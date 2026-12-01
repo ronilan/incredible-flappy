@@ -15,7 +15,7 @@ use crate::ui::assets::decode_png;
 use crate::ui::elements::pipe::{PIPE_WIDTH, Pipe, PipeOptions};
 use crate::ui::elements::{
     ALIEN_MAX_Y, ALIEN_MIN_Y, Alien, AlienKind, AlienOptions, BULLET_SPEED, BUSHING_WIDTH, Bullet,
-    Bushing, BushingOptions, DeadBird,
+    Bushing, BushingOptions, DeadBird, DeadBirdOptions,
     DeadCat, Floor, FLOWER_BUD_HEIGHT, FlowerBud, FlowerStem, FlowerStemOptions,
     FlyingBird, FlyingBirdOptions, FlyingCat, ImageButton, ImageButtonKind, ImageButtonOptions, PAVEMENT_WIDTH, Pavement, PavementOptions, Scenery, SceneryOptions, Score, U16Image,
     SCORE_PANEL_PARK_Y, SCORE_PANEL_WIDTH, SCORE_PANEL_REST_Y, ScorePanel, Sparkle, Stoplight,
@@ -326,7 +326,14 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
             .y(2);
         el.add(over_img);
 
-        let dead_bird = DeadBird::<S>::default();
+        let dead_bird = DeadBird::<S>::new(DeadBirdOptions {
+            background: None,
+            dark: BIRD_DARK,
+            light: BIRD_LIGHT,
+            wing_background: BIRD_WING_BACKGROUND,
+            body_background: BIRD_BODY_BACKGROUND,
+            belly_background: BIRD_BELLY_BACKGROUND,
+        });
         dead_bird.x(48).y(6);
         dead_bird.showed(false);
 
