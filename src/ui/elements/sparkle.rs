@@ -4,8 +4,6 @@ use incredible::*;
 use incredible_helpers_styling::*;
 use incredible_macros_decl::element;
 
-use crate::ui::theme;
-
 #[derive(Clone, Debug)]
 pub struct SparkleOptions {
     pub color: u8,
@@ -13,9 +11,7 @@ pub struct SparkleOptions {
 
 impl Default for SparkleOptions {
     fn default() -> Self {
-        Self {
-            color: theme::SPARKLE_COLOR,
-        }
+        Self { color: 0 }
     }
 }
 
