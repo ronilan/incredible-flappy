@@ -5,8 +5,6 @@ use incredible_elements::{FrameKind, FrameStyle, FramedText};
 use incredible_helpers_styling::*;
 use incredible_macros_decl::element;
 
-use crate::ui::theme;
-
 /// Cell width for one boxed letter; spaces advance the same pitch.
 pub const BOXED_CELL_WIDTH: usize = 3;
 
@@ -21,8 +19,8 @@ pub struct BoxedTextFontOptions {
 impl Default for BoxedTextFontOptions {
     fn default() -> Self {
         Self {
-            background: theme::SCORE_BACKGROUND,
-            foreground: theme::SCORE_TEXT,
+            background: 0,
+            foreground: 0,
         }
     }
 }
