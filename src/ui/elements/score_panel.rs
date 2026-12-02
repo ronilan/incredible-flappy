@@ -1,12 +1,9 @@
 use std::cell::Cell;
 
 use incredible::*;
-use incredible_elements::{Frame, FrameKind, FrameStyle, Image, Label, LabelOptions};
+use incredible_elements::{Frame, FrameKind, FrameStyle, Image, ImageData, Label, LabelOptions};
 use incredible_helpers_styling::*;
 use incredible_macros_decl::element;
-
-use crate::ui::assets::decode_png;
-use crate::ui::theme;
 
 const SCORE_FRAME_PNG: &[u8] = include_bytes!("../../../assets/score_frame.png");
 
@@ -26,22 +23,47 @@ pub struct ScorePanelState {
     pub medal: Cell<Option<usize>>,
 }
 
+#[derive(Clone, Debug)]
+pub struct ScorePanelOptions {
+    pub background: Color,
+    pub text_color: Color,
+    pub label_background: (u8, u8, u8),
+    pub frame_image: ImageData,
+}
+
+impl Default for ScorePanelOptions {
+    fn default() -> Self {
+        Self {
+            background: Color::Ansi(0),
+            text_color: Color::Ansi(0),
+            label_background: (0, 0, 0),
+            frame_image: ImageData {
+                bytes: Vec::new(),
+                width_px: 0,
+                height_px: 0,
+            },
+        }
+    }
+}
+
 element! {
   pub struct ScorePanel<S> {
+      options: ScorePanelOptions = ScorePanelOptions::default(),
       internal_state: ScorePanelState = ScorePanelState::default(),
   }
 }
 
 impl<S: Clone + PartialEq> ScorePanel<S> {
-    pub fn new() -> Self {
-        let el = Self::blank();
+    pub fn new(options: ScorePanelOptions) -> Self {
+        let mut el = Self::blank();
+        el.options = options;
 
         el.look(Look::from((
             SCORE_PANEL_WIDTH,
             SCORE_PANEL_HEIGHT,
             ' ',
         )))
-        .background(Some(theme::score_panel_background()))
+        .background(Some(el.options.background))
         .handle("score_panel");
 
         let frame_style = FrameStyle::default();
@@ -51,7 +73,7 @@ impl<S: Clone + PartialEq> ScorePanel<S> {
             .width(SCORE_PANEL_WIDTH)
             .height(SCORE_PANEL_HEIGHT)
             .frame_style(frame_style)
-            .color(Some(Color::Ansi(theme::SCORE_PANEL_TEXT)))
+            .color(Some(el.options.text_color))
             .x(el.get_x())
             .y(el.get_y())
             .capture(Capture::all())
@@ -64,7 +86,7 @@ impl<S: Clone + PartialEq> ScorePanel<S> {
         image
             .width(SCORE_PANEL_WIDTH)
             .height(SCORE_PANEL_HEIGHT)
-            .data(decode_png(SCORE_FRAME_PNG))
+            .data(el.options.frame_image.clone())
             .x(el.get_x())
             .y(el.get_y())
             .capture(Capture::all())
@@ -91,12 +113,12 @@ impl<S: Clone + PartialEq> ScorePanel<S> {
         ];
         for (i, row) in rows.iter().enumerate() {
             let label = Label::<S>::new(LabelOptions::default());
-            let (r, g, b) = theme::SCORE_PANEL_LABEL_BACKGROUND;
+            let (r, g, b) = self.options.label_background;
             // Must set background when above image as there is nothing but
             // the terminal background to "transparent into".
             label
                 .text(row.as_str())
-                .color(Some(Color::Ansi(theme::SCORE_PANEL_TEXT)))
+                .color(Some(self.options.text_color))
                 .background(Some(Color::rgb(r, g, b)))
                 .x(2)
                 .y(1 + i as isize)
@@ -122,6 +144,6 @@ impl<S: Clone + PartialEq> ScorePanel<S> {
 
 impl<S: Clone + PartialEq> Default for ScorePanel<S> {
     fn default() -> Self {
-        Self::new()
+        Self::new(ScorePanelOptions::default())
     }
 }

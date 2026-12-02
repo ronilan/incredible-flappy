@@ -18,12 +18,12 @@ use crate::ui::elements::{
     ALIEN_MAX_Y, ALIEN_MIN_Y, Alien, AlienKind, AlienOptions, BULLET_SPEED, BUSHING_WIDTH, Bullet, BulletOptions,
     Bushing, BushingOptions, DeadBird, DeadBirdOptions,
     DeadCat, Floor, FLOWER_BUD_HEIGHT, FlowerBud, FlowerBudOptions, FlowerStem, FlowerStemOptions,
-    FlyingBird, FlyingBirdOptions, FlyingCat, ImageButton, ImageButtonKind, ImageButtonOptions, PAVEMENT_WIDTH, Pavement, PavementOptions, Scenery, SceneryOptions, Score, U16Image, U16ImageOptions,
+    FlyingBird, FlyingBirdOptions, FlyingCat, ImageButton, ImageButtonKind, ImageButtonOptions, PAVEMENT_WIDTH, Pavement, PavementOptions, Scenery, SceneryOptions, Score, ScorePanelOptions, U16Image, U16ImageOptions,
     SCORE_PANEL_PARK_Y, SCORE_PANEL_WIDTH, SCORE_PANEL_REST_Y, ScorePanel, Sparkle, Stoplight,
 };
 
 use crate::ui::state::{SelectedGame, palette_for};
-use crate::ui::theme::{BIRD_BELLY_BACKGROUND, BIRD_BODY_BACKGROUND, BIRD_DARK, BIRD_LIGHT, BIRD_WING_BACKGROUND, BULLET_COLOR, BUILDINGS_COLOR, CRAB_COLOR, FLOWER_BUD_COLORS, FLOWER_BUD_FG, FLOWER_LEAF, FLOWER_STEM, GET_READY_BACKGROUND, OCTOPUS_COLOR, PAVEMENT_STEP, SQUID_COLOR, SPARKLE_COLOR, STOPLIGHT_DIM, STOPLIGHT_LIT, TITLE_BACKGROUND, TITLE_TEXT, score_panel_background};
+use crate::ui::theme::{BIRD_BELLY_BACKGROUND, BIRD_BODY_BACKGROUND, BIRD_DARK, BIRD_LIGHT, BIRD_WING_BACKGROUND, BULLET_COLOR, BUILDINGS_COLOR, CRAB_COLOR, FLOWER_BUD_COLORS, FLOWER_BUD_FG, FLOWER_LEAF, FLOWER_STEM, GET_READY_BACKGROUND, OCTOPUS_COLOR, PAVEMENT_STEP, SCORE_PANEL_LABEL_BACKGROUND, SCORE_PANEL_TEXT, score_panel_background, SQUID_COLOR, SPARKLE_COLOR, STOPLIGHT_DIM, STOPLIGHT_LIT, TITLE_BACKGROUND, TITLE_TEXT};
 
 pub const GAME_WIDTH: usize = 80;
 pub const GAME_HEIGHT: usize = 24;
@@ -381,7 +381,12 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         el.add(image_score);
 
         // Game-over score panel in the middle of the screen.
-        let panel = ScorePanel::<S>::new();
+        let panel = ScorePanel::<S>::new(ScorePanelOptions {
+            background: score_panel_background(),
+            text_color: Color::Ansi(SCORE_PANEL_TEXT),
+            label_background: SCORE_PANEL_LABEL_BACKGROUND,
+            frame_image: decode_png(include_bytes!("../../../assets/score_frame.png")),
+        });
         panel
             .x((GAME_WIDTH as isize - SCORE_PANEL_WIDTH as isize) / 2)
             .y(SCORE_PANEL_REST_Y)
