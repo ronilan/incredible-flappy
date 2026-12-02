@@ -23,7 +23,7 @@ use crate::ui::elements::{
 };
 
 use crate::ui::state::{SelectedGame, palette_for};
-use crate::ui::theme::{BIRD_BELLY_BACKGROUND, BIRD_BODY_BACKGROUND, BIRD_DARK, BIRD_LIGHT, BIRD_WING_BACKGROUND, BULLET_COLOR, CRAB_COLOR, FLOWER_BUD_COLORS, FLOWER_BUD_FG, FLOWER_LEAF, FLOWER_STEM, GET_READY_BACKGROUND, OCTOPUS_COLOR, PAVEMENT_STEP, SQUID_COLOR, SPARKLE_COLOR, STOPLIGHT_DIM, STOPLIGHT_LIT, TITLE_BACKGROUND, TITLE_TEXT, score_panel_background};
+use crate::ui::theme::{BIRD_BELLY_BACKGROUND, BIRD_BODY_BACKGROUND, BIRD_DARK, BIRD_LIGHT, BIRD_WING_BACKGROUND, BULLET_COLOR, BUILDINGS_COLOR, CRAB_COLOR, FLOWER_BUD_COLORS, FLOWER_BUD_FG, FLOWER_LEAF, FLOWER_STEM, GET_READY_BACKGROUND, OCTOPUS_COLOR, PAVEMENT_STEP, SQUID_COLOR, SPARKLE_COLOR, STOPLIGHT_DIM, STOPLIGHT_LIT, TITLE_BACKGROUND, TITLE_TEXT, score_panel_background};
 
 pub const GAME_WIDTH: usize = 80;
 pub const GAME_HEIGHT: usize = 24;
@@ -995,6 +995,7 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
             floor_background: palette_for(&self.internal_state.kind.get()).floor,
             bush_background: palette_for(&self.internal_state.kind.get()).bush_bg,
             bush_color: palette_for(&self.internal_state.kind.get()).bush_color,
+            building_color: BUILDINGS_COLOR,
         });
         tile.x(0).y(GAME_GROUND_Y);
         self.add(tile);

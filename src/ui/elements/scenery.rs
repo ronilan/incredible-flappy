@@ -2,7 +2,7 @@ use incredible::*;
 use incredible_macros_decl::element;
 
 use crate::ui::elements::{
-    BUSHES_WIDTH, Buildings, Bushes, BushesOptions, Floor, FloorOptions,
+    BUILDINGS_WIDTH, Buildings, BuildingsOptions, BUSHES_WIDTH, Bushes, BushesOptions, Floor, FloorOptions,
 };
 
 pub const SCENERY_WIDTH: usize = 80;
@@ -13,14 +13,16 @@ pub struct SceneryOptions {
     pub floor_background: u8,
     pub bush_background: u8,
     pub bush_color: u8,
+    pub building_color: u8,
 }
 
 impl Default for SceneryOptions {
     fn default() -> Self {
         Self {
-            floor_background: crate::ui::theme::FLOOR_BACKGROUND,
-            bush_background: crate::ui::theme::BUSH_BACKGROUND,
-            bush_color: crate::ui::theme::BUSH_COLOR,
+            floor_background: 0,
+            bush_background: 0,
+            bush_color: 0,
+            building_color: 0,
         }
     }
 }
@@ -47,7 +49,10 @@ impl<S: Clone + PartialEq> Scenery<S> {
         floor.x(0).y(6);
         el.add(floor);
 
-        let buildings = Buildings::<S>::default();
+        let buildings = Buildings::<S>::new(BuildingsOptions {
+            color: el.options.building_color,
+            width: BUILDINGS_WIDTH,
+        });
         buildings.x(0).y(0);
         el.add(buildings);
         

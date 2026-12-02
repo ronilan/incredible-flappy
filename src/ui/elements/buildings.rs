@@ -2,8 +2,6 @@ use incredible::*;
 use incredible_helpers_styling::*;
 use incredible_macros_decl::element;
 
-use crate::ui::theme;
-
 pub const BUILDINGS_STR: &str = "   |^^^|   _     ___          \n __|:::|__| |___|:::|         \n|''|:::|oo|.|* *|:::|         \n|''|:::|oo|.|** |:::|         \n|_'|___|_o|_|[]_|_|_|   ";
 
 pub const BUILDINGS_WIDTH: usize = 80;
@@ -17,7 +15,7 @@ pub struct BuildingsOptions {
 impl Default for BuildingsOptions {
     fn default() -> Self {
         Self {
-            color: theme::BUILDINGS_COLOR,
+            color: 0,
             width: BUILDINGS_WIDTH,
         }
     }
