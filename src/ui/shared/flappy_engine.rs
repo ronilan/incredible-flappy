@@ -252,7 +252,7 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         el.add(flying_cat);
 
         // Pause on top, resume twin for kitty. Clicks handled in app.
-        let pause = Button::<S>::new();
+        let pause = Button::<S>::default();
         pause.text("II");
         pause.style_handle("GameButton");
         pause.pointer(Some(PointerShape::Pointer));
@@ -294,14 +294,14 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         el.add(resume_img);
 
         // Back and play, bottom row. Clicks handled in app.
-        let back = Button::<S>::new();
+        let back = Button::<S>::default();
         back.text("←");
         back.style_handle("GameButton");
         back.pointer(Some(PointerShape::Pointer));
         back.handle("back_button");
         let back_w = back.visual.look.width() as isize;
 
-        let play = Button::<S>::new();
+        let play = Button::<S>::default();
         play.text("PLAY");
         play.style_handle("GameButton");
         play.pointer(Some(PointerShape::Pointer));
@@ -428,7 +428,7 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
 
         // Kitty-mode images replacing the text titles, title height
         // with width derived from the image aspect ratio.
-        let ready_img = Image::<S>::new();
+        let ready_img = Image::<S>::default();
         ready_img
             .width(ready_w)
             .data(decode_png(include_bytes!("../../../assets/get_ready.png")))
@@ -439,7 +439,7 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
             .y(2);
         el.add(ready_img);
 
-        let over_img = Image::<S>::new();
+        let over_img = Image::<S>::default();
         over_img
             .width(over_w + 2)
             .data(decode_png(include_bytes!("../../../assets/game_over.png")))
