@@ -86,6 +86,50 @@ fn u16_digit_images() -> [ImageData; 10] {
     ]
 }
 
+/// Returns pre-decoded images for an ImageButtonKind.
+/// Order: normal, focused, hovered, activated.
+fn image_button_images(kind: ImageButtonKind) -> (ImageData, ImageData, ImageData, ImageData) {
+    let (normal, focused, hovered, activated) = match kind {
+        ImageButtonKind::Basic => (
+            decode_png(include_bytes!("../../../assets/basic.png")),
+            decode_png(include_bytes!("../../../assets/basic_focused.png")),
+            decode_png(include_bytes!("../../../assets/basic_hovered.png")),
+            decode_png(include_bytes!("../../../assets/basic_activated.png")),
+        ),
+        ImageButtonKind::Graze => (
+            decode_png(include_bytes!("../../../assets/graze.png")),
+            decode_png(include_bytes!("../../../assets/graze_focused.png")),
+            decode_png(include_bytes!("../../../assets/graze_hovered.png")),
+            decode_png(include_bytes!("../../../assets/graze_activated.png")),
+        ),
+        ImageButtonKind::Shoot => (
+            decode_png(include_bytes!("../../../assets/shoot.png")),
+            decode_png(include_bytes!("../../../assets/shoot_focused.png")),
+            decode_png(include_bytes!("../../../assets/shoot_hovered.png")),
+            decode_png(include_bytes!("../../../assets/shoot_activated.png")),
+        ),
+        ImageButtonKind::Back => (
+            decode_png(include_bytes!("../../../assets/back.png")),
+            decode_png(include_bytes!("../../../assets/back_focused.png")),
+            decode_png(include_bytes!("../../../assets/back_hovered.png")),
+            decode_png(include_bytes!("../../../assets/back_activated.png")),
+        ),
+        ImageButtonKind::Play => (
+            decode_png(include_bytes!("../../../assets/play.png")),
+            decode_png(include_bytes!("../../../assets/play_focused.png")),
+            decode_png(include_bytes!("../../../assets/play_hovered.png")),
+            decode_png(include_bytes!("../../../assets/play_activated.png")),
+        ),
+        ImageButtonKind::Pause => (
+            decode_png(include_bytes!("../../../assets/pause.png")),
+            decode_png(include_bytes!("../../../assets/pause_focused.png")),
+            decode_png(include_bytes!("../../../assets/pause_hovered.png")),
+            decode_png(include_bytes!("../../../assets/pause_activated.png")),
+        ),
+    };
+    (normal, focused, hovered, activated)
+}
+
 /// True when a fall from prev_top to new_top of the given height sweeps
 /// past the ground surface. Discrete overlap misses fast falls that hop
 /// clean over the thin ground band in one step.
@@ -217,20 +261,32 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         pause.x(1).y(1);
         el.add(pause);
 
-        let pause_img = ImageButton::<S>::new(ImageButtonOptions {
-            kind: ImageButtonKind::Pause,
-            ..Default::default()
-        });
+        let pause_img = {
+            let (normal, focused, hovered, activated) = image_button_images(ImageButtonKind::Pause);
+            ImageButton::<S>::new(ImageButtonOptions {
+                normal,
+                focused,
+                hovered,
+                activated,
+                ..Default::default()
+            })
+        };
         pause_img.handle("pause_image_button");
         pause_img.showed(false);
         pause_img.pointer(Some(PointerShape::Pointer));
         pause_img.x(1).y(1);
         el.add(pause_img);
 
-        let resume_img = ImageButton::<S>::new(ImageButtonOptions {
-            kind: ImageButtonKind::Play,
-            ..Default::default()
-        });
+        let resume_img = {
+            let (normal, focused, hovered, activated) = image_button_images(ImageButtonKind::Play);
+            ImageButton::<S>::new(ImageButtonOptions {
+                normal,
+                focused,
+                hovered,
+                activated,
+                ..Default::default()
+            })
+        };
         resume_img.handle("resume_image_button");
         resume_img.showed(false);
         resume_img.pointer(Some(PointerShape::Pointer));
@@ -259,19 +315,31 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         play.x(row_x + back_w + 1).y(14);
         el.add(play);
 
-        let back_img = ImageButton::<S>::new(ImageButtonOptions {
-            kind: ImageButtonKind::Back,
-            ..Default::default()
-        });
+        let back_img = {
+            let (normal, focused, hovered, activated) = image_button_images(ImageButtonKind::Back);
+            ImageButton::<S>::new(ImageButtonOptions {
+                normal,
+                focused,
+                hovered,
+                activated,
+                ..Default::default()
+            })
+        };
         back_img.handle("back_image_button");
         back_img.showed(false);
         back_img.pointer(Some(PointerShape::Pointer));
         let back_img_w = back_img.visual.look.width() as isize;
 
-        let play_img = ImageButton::<S>::new(ImageButtonOptions {
-            kind: ImageButtonKind::Play,
-            ..Default::default()
-        });
+        let play_img = {
+            let (normal, focused, hovered, activated) = image_button_images(ImageButtonKind::Play);
+            ImageButton::<S>::new(ImageButtonOptions {
+                normal,
+                focused,
+                hovered,
+                activated,
+                ..Default::default()
+            })
+        };
         play_img.handle("play_image_button");
         play_img.showed(false);
         play_img.pointer(Some(PointerShape::Pointer));

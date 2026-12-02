@@ -1,35 +1,8 @@
 use incredible::*;
-use incredible_elements::Image;
+use incredible_elements::{Image, ImageData};
 use incredible_macros_decl::element;
 
-use crate::ui::assets::decode_png;
-
 pub const IMAGE_BUTTON_HEIGHT_CELLS: usize = 2;
-
-const BASIC_PNG: &[u8] = include_bytes!("../../../assets/basic.png");
-const GRAZE_PNG: &[u8] = include_bytes!("../../../assets/graze.png");
-const SHOOT_PNG: &[u8] = include_bytes!("../../../assets/shoot.png");
-const BASIC_HOVERED_PNG: &[u8] = include_bytes!("../../../assets/basic_hovered.png");
-const GRAZE_HOVERED_PNG: &[u8] = include_bytes!("../../../assets/graze_hovered.png");
-const SHOOT_HOVERED_PNG: &[u8] = include_bytes!("../../../assets/shoot_hovered.png");
-const BASIC_ACTIVATED_PNG: &[u8] = include_bytes!("../../../assets/basic_activated.png");
-const GRAZE_ACTIVATED_PNG: &[u8] = include_bytes!("../../../assets/graze_activated.png");
-const SHOOT_ACTIVATED_PNG: &[u8] = include_bytes!("../../../assets/shoot_activated.png");
-const BASIC_FOCUSED_PNG: &[u8] = include_bytes!("../../../assets/basic_focused.png");
-const GRAZE_FOCUSED_PNG: &[u8] = include_bytes!("../../../assets/graze_focused.png");
-const SHOOT_FOCUSED_PNG: &[u8] = include_bytes!("../../../assets/shoot_focused.png");
-const BACK_PNG: &[u8] = include_bytes!("../../../assets/back.png");
-const BACK_HOVERED_PNG: &[u8] = include_bytes!("../../../assets/back_hovered.png");
-const BACK_FOCUSED_PNG: &[u8] = include_bytes!("../../../assets/back_focused.png");
-const BACK_ACTIVATED_PNG: &[u8] = include_bytes!("../../../assets/back_activated.png");
-const PLAY_PNG: &[u8] = include_bytes!("../../../assets/play.png");
-const PLAY_HOVERED_PNG: &[u8] = include_bytes!("../../../assets/play_hovered.png");
-const PLAY_FOCUSED_PNG: &[u8] = include_bytes!("../../../assets/play_focused.png");
-const PLAY_ACTIVATED_PNG: &[u8] = include_bytes!("../../../assets/play_activated.png");
-const PAUSE_PNG: &[u8] = include_bytes!("../../../assets/pause.png");
-const PAUSE_HOVERED_PNG: &[u8] = include_bytes!("../../../assets/pause_hovered.png");
-const PAUSE_FOCUSED_PNG: &[u8] = include_bytes!("../../../assets/pause_focused.png");
-const PAUSE_ACTIVATED_PNG: &[u8] = include_bytes!("../../../assets/pause_activated.png");
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ImageButtonKind {
@@ -41,62 +14,27 @@ pub enum ImageButtonKind {
     Pause,
 }
 
-impl ImageButtonKind {
-    fn png(self) -> &'static [u8] {
-        match self {
-            ImageButtonKind::Basic => BASIC_PNG,
-            ImageButtonKind::Graze => GRAZE_PNG,
-            ImageButtonKind::Shoot => SHOOT_PNG,
-            ImageButtonKind::Back => BACK_PNG,
-            ImageButtonKind::Pause => PAUSE_PNG,
-            ImageButtonKind::Play => PLAY_PNG,
-        }
-    }
-
-    fn hovered_png(self) -> &'static [u8] {
-        match self {
-            ImageButtonKind::Basic => BASIC_HOVERED_PNG,
-            ImageButtonKind::Graze => GRAZE_HOVERED_PNG,
-            ImageButtonKind::Shoot => SHOOT_HOVERED_PNG,
-            ImageButtonKind::Back => BACK_HOVERED_PNG,
-            ImageButtonKind::Pause => PAUSE_HOVERED_PNG,
-            ImageButtonKind::Play => PLAY_HOVERED_PNG,
-        }
-    }
-
-    fn activated_png(self) -> &'static [u8] {
-        match self {
-            ImageButtonKind::Basic => BASIC_ACTIVATED_PNG,
-            ImageButtonKind::Graze => GRAZE_ACTIVATED_PNG,
-            ImageButtonKind::Shoot => SHOOT_ACTIVATED_PNG,
-            ImageButtonKind::Back => BACK_ACTIVATED_PNG,
-            ImageButtonKind::Pause => PAUSE_ACTIVATED_PNG,
-            ImageButtonKind::Play => PLAY_ACTIVATED_PNG,
-        }
-    }
-
-    fn focused_png(self) -> &'static [u8] {
-        match self {
-            ImageButtonKind::Basic => BASIC_FOCUSED_PNG,
-            ImageButtonKind::Graze => GRAZE_FOCUSED_PNG,
-            ImageButtonKind::Shoot => SHOOT_FOCUSED_PNG,
-            ImageButtonKind::Back => BACK_FOCUSED_PNG,
-            ImageButtonKind::Pause => PAUSE_FOCUSED_PNG,
-            ImageButtonKind::Play => PLAY_FOCUSED_PNG,
-        }
-    }
-}
-
 #[derive(Clone, Debug)]
 pub struct ImageButtonOptions {
-    pub kind: ImageButtonKind,
+    pub normal: ImageData,
+    pub hovered: ImageData,
+    pub activated: ImageData,
+    pub focused: ImageData,
     pub height: usize,
 }
 
 impl Default for ImageButtonOptions {
     fn default() -> Self {
+        let empty = ImageData {
+            bytes: Vec::new(),
+            width_px: 0,
+            height_px: 0,
+        };
         Self {
-            kind: ImageButtonKind::Basic,
+            normal: empty.clone(),
+            hovered: empty.clone(),
+            activated: empty.clone(),
+            focused: empty,
             height: IMAGE_BUTTON_HEIGHT_CELLS,
         }
     }
@@ -115,18 +53,18 @@ impl<S: Clone + PartialEq + 'static> ImageButton<S> {
 
         // All four states preloaded in variant order: normal,
         // focused, hovered, activated. Visibility rotates between them.
-        let pngs = [
-            el.options.kind.png(),
-            el.options.kind.focused_png(),
-            el.options.kind.hovered_png(),
-            el.options.kind.activated_png(),
+        let images = [
+            el.options.normal.clone(),
+            el.options.focused.clone(),
+            el.options.hovered.clone(),
+            el.options.activated.clone(),
         ];
         let mut w = 0;
         let mut h = 0;
-        for (i, png) in pngs.into_iter().enumerate() {
+        for (i, img_data) in images.into_iter().enumerate() {
             let img = Image::<S>::new();
             img.height(el.options.height)
-                .data(decode_png(png))
+                .data(img_data)
                 .x(el.get_x())
                 .y(el.get_y())
                 .capture(Capture::all())
