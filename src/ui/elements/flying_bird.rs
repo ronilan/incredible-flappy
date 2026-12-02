@@ -7,6 +7,7 @@ pub const FLYING_BIRD_WIDTH: usize = 5;
 pub const FLYING_BIRD_HEIGHT: usize = 2;
 
 #[derive(Clone, Debug)]
+#[derive(Default)]
 pub struct FlyingBirdOptions {
     pub background: Option<u8>,
     pub dark: u8,
@@ -16,18 +17,6 @@ pub struct FlyingBirdOptions {
     pub belly_background: u8,
 }
 
-impl Default for FlyingBirdOptions {
-    fn default() -> Self {
-        Self {
-            background: None,
-            dark: 0,
-            light: 0,
-            wing_background: 0,
-            body_background: 0,
-            belly_background: 0,
-        }
-    }
-}
 
 
 element! {

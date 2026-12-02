@@ -7,6 +7,7 @@ pub const DEAD_BIRD_WIDTH: usize = 2;
 pub const DEAD_BIRD_HEIGHT: usize = 5;
 
 #[derive(Clone, Debug)]
+#[derive(Default)]
 pub struct DeadBirdOptions {
     pub background: Option<u8>,
     pub dark: u8,
@@ -16,18 +17,6 @@ pub struct DeadBirdOptions {
     pub belly_background: u8,
 }
 
-impl Default for DeadBirdOptions {
-    fn default() -> Self {
-        Self {
-            background: None,
-            dark: 0,
-            light: 0,
-            wing_background: 0,
-            body_background: 0,
-            belly_background: 0,
-        }
-    }
-}
 
 
 element! {

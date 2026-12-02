@@ -7,19 +7,12 @@ pub const BUSHING_WIDTH: usize = 8;
 pub const BUSHING_HEIGHT: usize = 1;
 
 #[derive(Clone, Debug)]
+#[derive(Default)]
 pub struct BushingOptions {
     pub background: u8,
     pub segments: [u8; 8],
 }
 
-impl Default for BushingOptions {
-    fn default() -> Self {
-        Self {
-            background: 0,
-            segments: [0; 8],
-        }
-    }
-}
 
 element! {
   pub struct Bushing<S> {

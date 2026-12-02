@@ -5,15 +5,11 @@ use incredible_helpers_styling::*;
 use incredible_macros_decl::element;
 
 #[derive(Clone, Debug)]
+#[derive(Default)]
 pub struct SparkleOptions {
     pub color: u8,
 }
 
-impl Default for SparkleOptions {
-    fn default() -> Self {
-        Self { color: 0 }
-    }
-}
 
 #[derive(Clone, Debug, Default)]
 pub struct SparkleState {

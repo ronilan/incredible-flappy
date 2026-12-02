@@ -4,15 +4,11 @@ use incredible_macros_decl::element;
 pub const BULLET_SPEED: isize = 2;
 
 #[derive(Clone, Debug)]
+#[derive(Default)]
 pub struct BulletOptions {
     pub color: u8,
 }
 
-impl Default for BulletOptions {
-    fn default() -> Self {
-        Self { color: 0 }
-    }
-}
 
 element! {
   pub struct Bullet<S> {

@@ -9,6 +9,7 @@ pub const SCENERY_WIDTH: usize = 80;
 pub const SCENERY_HEIGHT: usize = 9;
 
 #[derive(Clone, Debug)]
+#[derive(Default)]
 pub struct SceneryOptions {
     pub floor_background: u8,
     pub bush_background: u8,
@@ -16,16 +17,6 @@ pub struct SceneryOptions {
     pub building_color: u8,
 }
 
-impl Default for SceneryOptions {
-    fn default() -> Self {
-        Self {
-            floor_background: 0,
-            bush_background: 0,
-            bush_color: 0,
-            building_color: 0,
-        }
-    }
-}
 
 element! {
   pub struct Scenery<S> {

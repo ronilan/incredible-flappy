@@ -11,19 +11,12 @@ pub const BOXED_CELL_WIDTH: usize = 3;
 /// Boxed letters: framed text in the score theme (black box,
 /// white text), sized to its content. For titles and labels.
 #[derive(Clone, Debug)]
+#[derive(Default)]
 pub struct BoxedTextFontOptions {
     pub background: u8,
     pub foreground: u8,
 }
 
-impl Default for BoxedTextFontOptions {
-    fn default() -> Self {
-        Self {
-            background: 0,
-            foreground: 0,
-        }
-    }
-}
 
 #[derive(Clone, Debug, Default)]
 pub struct BoxedTextFontState {
