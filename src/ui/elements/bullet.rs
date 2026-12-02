@@ -1,8 +1,6 @@
 use incredible::*;
 use incredible_macros_decl::element;
 
-use crate::ui::theme;
-
 pub const BULLET_SPEED: isize = 2;
 
 #[derive(Clone, Debug)]
@@ -12,9 +10,7 @@ pub struct BulletOptions {
 
 impl Default for BulletOptions {
     fn default() -> Self {
-        Self {
-            color: theme::BULLET_COLOR,
-        }
+        Self { color: 0 }
     }
 }
 

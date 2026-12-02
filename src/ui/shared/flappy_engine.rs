@@ -15,7 +15,7 @@ use crate::ui::theme;
 
 use crate::ui::elements::pipe::{PIPE_WIDTH, Pipe, PipeOptions};
 use crate::ui::elements::{
-    ALIEN_MAX_Y, ALIEN_MIN_Y, Alien, AlienKind, AlienOptions, BULLET_SPEED, BUSHING_WIDTH, Bullet,
+    ALIEN_MAX_Y, ALIEN_MIN_Y, Alien, AlienKind, AlienOptions, BULLET_SPEED, BUSHING_WIDTH, Bullet, BulletOptions,
     Bushing, BushingOptions, DeadBird, DeadBirdOptions,
     DeadCat, Floor, FLOWER_BUD_HEIGHT, FlowerBud, FlowerBudOptions, FlowerStem, FlowerStemOptions,
     FlyingBird, FlyingBirdOptions, FlyingCat, ImageButton, ImageButtonKind, ImageButtonOptions, PAVEMENT_WIDTH, Pavement, PavementOptions, Scenery, SceneryOptions, Score, U16Image, U16ImageOptions,
@@ -23,7 +23,7 @@ use crate::ui::elements::{
 };
 
 use crate::ui::state::{SelectedGame, palette_for};
-use crate::ui::theme::{BIRD_BELLY_BACKGROUND, BIRD_BODY_BACKGROUND, BIRD_DARK, BIRD_LIGHT, BIRD_WING_BACKGROUND, CRAB_COLOR, FLOWER_BUD_COLORS, FLOWER_BUD_FG, FLOWER_LEAF, FLOWER_STEM, GET_READY_BACKGROUND, OCTOPUS_COLOR, PAVEMENT_STEP, SQUID_COLOR, SPARKLE_COLOR, STOPLIGHT_DIM, STOPLIGHT_LIT, TITLE_BACKGROUND, TITLE_TEXT, score_panel_background};
+use crate::ui::theme::{BIRD_BELLY_BACKGROUND, BIRD_BODY_BACKGROUND, BIRD_DARK, BIRD_LIGHT, BIRD_WING_BACKGROUND, BULLET_COLOR, CRAB_COLOR, FLOWER_BUD_COLORS, FLOWER_BUD_FG, FLOWER_LEAF, FLOWER_STEM, GET_READY_BACKGROUND, OCTOPUS_COLOR, PAVEMENT_STEP, SQUID_COLOR, SPARKLE_COLOR, STOPLIGHT_DIM, STOPLIGHT_LIT, TITLE_BACKGROUND, TITLE_TEXT, score_panel_background};
 
 pub const GAME_WIDTH: usize = 80;
 pub const GAME_HEIGHT: usize = 24;
@@ -576,7 +576,7 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         };
         let w = flier.visual().look.width() as isize;
         let h = flier.visual().look.height() as isize;
-        let bullet = Bullet::<S>::default();
+        let bullet = Bullet::<S>::new(BulletOptions { color: BULLET_COLOR });
         bullet
             .x(BIRD_X + w)
             .y(self.internal_state.bird_y.get() as isize + h / 2);
