@@ -11,6 +11,7 @@ use rand::Rng;
 use rand::rng;
 
 use crate::ui::assets::decode_png;
+use crate::ui::theme;
 
 use crate::ui::elements::pipe::{PIPE_WIDTH, Pipe, PipeOptions};
 use crate::ui::elements::{
@@ -1085,6 +1086,7 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         let top_pipe = Pipe::<S>::new(PipeOptions {
             background: palette_for(&self.internal_state.kind.get()).pipe_base,
             height: top_height as usize,
+            segments: theme::pipe_segments(palette_for(&self.internal_state.kind.get()).pipe_base),
         });
         top_pipe.x(x).y(0);
         self.add(top_pipe);
@@ -1106,6 +1108,7 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         let bottom_pipe = Pipe::<S>::new(PipeOptions {
             background: palette_for(&self.internal_state.kind.get()).pipe_base,
             height: bottom_height as usize,
+            segments: theme::pipe_segments(palette_for(&self.internal_state.kind.get()).pipe_base),
         });
         bottom_pipe
             .x(x)

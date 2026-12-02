@@ -3,8 +3,6 @@ use incredible_elements::{FillKind, Rectangle};
 use incredible_helpers_styling::*;
 use incredible_macros_decl::element;
 
-use crate::ui::theme;
-
 pub const PIPE_WIDTH: usize = 6;
 pub const PIPE_HEIGHT: usize = 10;
 
@@ -12,13 +10,15 @@ pub const PIPE_HEIGHT: usize = 10;
 pub struct PipeOptions {
     pub background: u8,
     pub height: usize,
+    pub segments: [u8; 6],
 }
 
 impl Default for PipeOptions {
     fn default() -> Self {
         Self {
-            background: theme::PIPE_BACKGROUND,
+            background: 0,
             height: PIPE_HEIGHT,
+            segments: [0; 6],
         }
     }
 }
@@ -38,7 +38,7 @@ impl<S: Clone + PartialEq> Pipe<S> {
             .background(Some(Color::Ansi(el.options.background)))
             .handle("pipe");
 
-        for (i, bg) in theme::pipe_segments(el.options.background).iter().enumerate() {
+        for (i, bg) in el.options.segments.iter().enumerate() {
             let seg = Rectangle::<S>::new();
             seg.width(1)
                 .height(el.options.height)
