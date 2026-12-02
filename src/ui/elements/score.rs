@@ -3,12 +3,14 @@ use std::cell::Cell;
 use incredible::*;
 use incredible_macros_decl::element;
 
-use crate::ui::elements::BoxedTextFont;
+use crate::ui::elements::{BoxedTextFont, BoxedTextFontOptions};
 
 #[derive(Clone, Debug)]
 #[derive(Default)]
 pub struct ScoreOptions {
     pub value: u32,
+    pub background: u8,
+    pub foreground: u8,
 }
 
 
@@ -30,7 +32,10 @@ impl<S: Clone + PartialEq + 'static> Score<S> {
         el.options = options;
         el.internal_state.current.set(el.options.value);
 
-        let display = BoxedTextFont::<S>::default();
+        let display = BoxedTextFont::<S>::new(BoxedTextFontOptions {
+            background: el.options.background,
+            foreground: el.options.foreground,
+        });
         display
             .text(el.internal_state.current.get().to_string().as_str())
             .handle("score_display");
