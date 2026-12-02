@@ -29,3 +29,37 @@ pub fn init_tests() {
     Platform::set_output_provider(MockOutput);
     Globals::set_now(|| 0.0);
 }
+
+#[allow(dead_code)] // only some test binaries build key events
+pub fn key_event(key: Key) -> EventKey {
+    EventKey {
+        loop_count: 0,
+        key,
+        modifiers: vec![],
+        repeated: 0,
+        timestamp: 0.0,
+    }
+}
+
+#[allow(dead_code)] // only some test binaries drive change events
+pub fn change_event(changes: &[Change]) -> EventChange {
+    EventChange {
+        loop_count: 0,
+        changes: changes.to_vec(),
+        timestamp: 0.0,
+    }
+}
+
+#[allow(dead_code)] // only some test binaries build mouse events
+pub fn click(x: isize, y: isize) -> EventMouse {
+    EventMouse {
+        loop_count: 0,
+        mouse: Mouse::Click,
+        modifiers: vec![],
+        x,
+        y,
+        timestamp: 0.0,
+        source: PointerSource::Mouse,
+        click_count: 1,
+    }
+}

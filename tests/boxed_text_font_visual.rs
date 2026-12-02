@@ -3,19 +3,9 @@
 mod common;
 use common::*;
 
-use incredible::{flatten, Look};
+use incredible::flatten;
 use incredible_flappy::ui::elements::boxed_text_font::{BoxedTextFont, BoxedTextFontOptions};
 
-fn cell(look: &Look, x: usize, y: usize) -> String {
-    let blocks = look.blocks();
-    if y >= blocks.len() || x >= blocks[y].len() {
-        return String::new();
-    }
-    match blocks[y][x].content.get() {
-        Some(bc) => bc.as_str().as_str().to_string(),
-        None => String::new(),
-    }
-}
 
 #[test]
 fn visual_boxed_text_font() {

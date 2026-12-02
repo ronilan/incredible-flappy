@@ -64,6 +64,7 @@ impl<S: Clone + PartialEq> Stoplight<S> {
     }
 
     /// Swaps the dim color.
+    #[allow(dead_code)]
     pub fn set_dim_color(&self, dim_color: u8) -> &Self {
         self.dim_color.set(dim_color);
         self.refresh();

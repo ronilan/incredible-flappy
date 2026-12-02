@@ -13,8 +13,6 @@ pub const PAVEMENT_BASE: u8 = CLASSIC_PALETTE.pipe_base;
 pub const PAVEMENT_STEP: u8 = 6;
 
 // Pipe and cap bases. Striping derives from the base, see below.
-pub const PIPE_BACKGROUND: u8 = CLASSIC_PALETTE.pipe_base;
-pub const BUSHING_BACKGROUND: u8 = CLASSIC_PALETTE.pipe_base;
 
 /// Pipe striping for any base: base-6, base, base, base+6, base+12, base+6.
 pub const fn pipe_segments(base: u8) -> [u8; 6] {

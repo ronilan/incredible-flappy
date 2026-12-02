@@ -3,15 +3,8 @@
 mod common;
 use common::*;
 
-use incredible::{flatten, Look};
+use incredible::flatten;
 use incredible_flappy::ui::elements::pipe::{Pipe, PipeOptions};
-
-fn cell(look: &Look, x: usize, y: usize) -> String {
-    match look.blocks()[y][x].content.get() {
-        Some(bc) => bc.as_str().as_str().to_string(),
-        None => String::new(),
-    }
-}
 
 #[test]
 fn visual_pipe_default_height_10() {

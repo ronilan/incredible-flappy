@@ -5,8 +5,6 @@ use incredible_elements::{Frame, FrameKind, FrameStyle, Image, ImageData, Label,
 use incredible_helpers_styling::*;
 use incredible_macros_decl::element;
 
-const SCORE_FRAME_PNG: &[u8] = include_bytes!("../../../assets/score_frame.png");
-
 pub const SCORE_PANEL_WIDTH: usize = 16;
 pub const SCORE_PANEL_HEIGHT: usize = 5;
 /// Resting row, game-relative, for the slid-in score panel.

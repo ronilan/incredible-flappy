@@ -14,7 +14,7 @@ use incredible_flappy::ui::screens::splash::kicker::build_kicker;
 use incredible_flappy::ui::screens::splash::scenery::build_scenery;
 use incredible_flappy::ui::screens::splash::splash::build;
 use incredible_flappy::ui::screens::splash::title::build_title;
-use incredible_flappy::ui::state::State;
+use incredible_flappy::ui::state::{SelectedGame, State};
 
 #[test]
 fn splash_builds_with_its_handle() {
@@ -31,6 +31,16 @@ fn title_builds_the_flappy_wordmark() {
     let title = build_title();
     assert_eq!(title.get_text(), "Flappy");
     assert_eq!(title.get_handle(), "flappy_title");
+}
+
+#[test]
+fn title_flattens_through_its_gradient_effect() {
+    init_tests();
+
+    let title = build_title();
+    let look = flatten(&title);
+    assert_eq!(look.width(), title.visual.look.width());
+    assert_eq!(look.height(), title.visual.look.height());
 }
 
 #[test]
@@ -109,4 +119,36 @@ fn splash_builds_child_labels_and_title() {
     let labels = splash.elements.dcot::<Label<State>>();
     assert!(!labels.is_empty());
     let _ = Button::<State>::default();
+}
+
+#[test]
+fn game_button_hover_steers_splash_focus() {
+    init_tests();
+
+    let buttons = build_buttons();
+    let mut state = State::default();
+
+    buttons[1].trigger_on_change(&mut state, &change_event(&[Change::Hovered(true)]));
+    assert_eq!(state.focus, Some(SelectedGame::Busy));
+}
+
+#[test]
+fn image_button_hover_steers_splash_focus() {
+    init_tests();
+
+    let buttons = build_image_buttons();
+    let mut state = State::default();
+
+    buttons[2].trigger_on_change(&mut state, &change_event(&[Change::Hovered(true)]));
+    assert_eq!(state.focus, Some(SelectedGame::Invaders));
+}
+
+#[test]
+fn splash_key_press_redraws_without_panicking() {
+    init_tests();
+
+    let splash = build();
+    let mut state = State::default();
+
+    splash.trigger_on_key(&mut state, &key_event(Key::Char('x')));
 }
