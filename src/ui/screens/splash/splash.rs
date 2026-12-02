@@ -17,7 +17,7 @@ use crate::ui::layout::lift_content;
 /// the title, fluffy over it in kitty mode, buttons and their image
 /// twins sharing one row, hint floating near the bottom.
 pub fn build() -> Rectangle<State> {
-    let splash = Rectangle::<State>::new();
+    let splash = Rectangle::<State>::default();
     splash
         .width(SCREEN_WIDTH)
         .height(SCREEN_HEIGHT)

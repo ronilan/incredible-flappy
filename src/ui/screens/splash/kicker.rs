@@ -1,6 +1,6 @@
 use incredible::*;
 use incredible_helpers_styling::*;
-use incredible_elements::{Label, LabelOptions, Link};
+use incredible_elements::{Label, Link};
 
 use crate::ui::state::State;
 use crate::ui::theme;
@@ -8,12 +8,12 @@ use crate::ui::theme;
 /// Builds the kicker pair: "The " label and "Incredible" link,
 /// arranged side by side from x=0. The composer places the pair.
 pub fn build_kicker() -> (Label<State>, Link<State>) {
-    let the = Label::<State>::new(LabelOptions::default());
+    let the = Label::<State>::default();
     the.text("The ")
         .color(Some(Color::Ansi(theme::SELECTED_ITEM_COLOR)))
         .handle("incredible_kicker_the");
 
-    let link = Link::<State>::new();
+    let link = Link::<State>::default();
     link.text("Incredible")
         .url("https://www.incredible.rs")
         .color(Some(Color::Ansi(theme::SELECTED_ITEM_COLOR)))

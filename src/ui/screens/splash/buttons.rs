@@ -5,7 +5,7 @@ use incredible_elements::Button;
 use crate::ui::state::{Phase, SelectedGame, State};
 
 fn game_button(text: &str, handle: &str, game: SelectedGame) -> Button<State> {
-    let btn = Button::<State>::new();
+    let btn = Button::<State>::default();
     btn.text(text)
         .style_handle("GameButton")
         .handle(handle)
