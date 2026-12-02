@@ -3,20 +3,20 @@ use incredible_elements::{FillKind, Rectangle};
 use incredible_helpers_styling::*;
 use incredible_macros_decl::element;
 
-use crate::ui::theme;
-
 pub const BUSHING_WIDTH: usize = 8;
 pub const BUSHING_HEIGHT: usize = 1;
 
 #[derive(Clone, Debug)]
 pub struct BushingOptions {
     pub background: u8,
+    pub segments: [u8; 8],
 }
 
 impl Default for BushingOptions {
     fn default() -> Self {
         Self {
-            background: theme::BUSHING_BACKGROUND,
+            background: 0,
+            segments: [0; 8],
         }
     }
 }
@@ -36,7 +36,7 @@ impl<S: Clone + PartialEq> Bushing<S> {
             .background(Some(Color::Ansi(el.options.background)))
             .handle("bushing");
 
-        for (i, bg) in theme::bushing_segments(el.options.background).iter().enumerate() {
+        for (i, bg) in el.options.segments.iter().enumerate() {
             let seg = Rectangle::<S>::new();
             seg.width(1)
                 .height(1)

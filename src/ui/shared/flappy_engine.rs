@@ -1099,12 +1099,14 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
 
         let top_bushing = Bushing::<S>::new(BushingOptions {
             background: palette_for(&self.internal_state.kind.get()).pipe_base,
+            segments: theme::bushing_segments(palette_for(&self.internal_state.kind.get()).pipe_base),
         });
         top_bushing.x(x - 1).y(top_height);
         self.add(top_bushing);
 
         let bottom_bushing = Bushing::<S>::new(BushingOptions {
             background: palette_for(&self.internal_state.kind.get()).pipe_base,
+            segments: theme::bushing_segments(palette_for(&self.internal_state.kind.get()).pipe_base),
         });
         bottom_bushing
             .x(x - 1)
