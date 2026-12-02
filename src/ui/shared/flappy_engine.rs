@@ -17,13 +17,13 @@ use crate::ui::elements::pipe::{PIPE_WIDTH, Pipe, PipeOptions};
 use crate::ui::elements::{
     ALIEN_MAX_Y, ALIEN_MIN_Y, Alien, AlienKind, AlienOptions, BULLET_SPEED, BUSHING_WIDTH, Bullet,
     Bushing, BushingOptions, DeadBird, DeadBirdOptions,
-    DeadCat, Floor, FLOWER_BUD_HEIGHT, FlowerBud, FlowerStem, FlowerStemOptions,
+    DeadCat, Floor, FLOWER_BUD_HEIGHT, FlowerBud, FlowerBudOptions, FlowerStem, FlowerStemOptions,
     FlyingBird, FlyingBirdOptions, FlyingCat, ImageButton, ImageButtonKind, ImageButtonOptions, PAVEMENT_WIDTH, Pavement, PavementOptions, Scenery, SceneryOptions, Score, U16Image, U16ImageOptions,
     SCORE_PANEL_PARK_Y, SCORE_PANEL_WIDTH, SCORE_PANEL_REST_Y, ScorePanel, Sparkle, Stoplight,
 };
 
 use crate::ui::state::{SelectedGame, palette_for};
-use crate::ui::theme::{BIRD_BELLY_BACKGROUND, BIRD_BODY_BACKGROUND, BIRD_DARK, BIRD_LIGHT, BIRD_WING_BACKGROUND, CRAB_COLOR, GET_READY_BACKGROUND, OCTOPUS_COLOR, PAVEMENT_STEP, SQUID_COLOR, SPARKLE_COLOR, STOPLIGHT_DIM, STOPLIGHT_LIT, TITLE_BACKGROUND, TITLE_TEXT, score_panel_background};
+use crate::ui::theme::{BIRD_BELLY_BACKGROUND, BIRD_BODY_BACKGROUND, BIRD_DARK, BIRD_LIGHT, BIRD_WING_BACKGROUND, CRAB_COLOR, FLOWER_BUD_COLORS, FLOWER_BUD_FG, FLOWER_LEAF, FLOWER_STEM, GET_READY_BACKGROUND, OCTOPUS_COLOR, PAVEMENT_STEP, SQUID_COLOR, SPARKLE_COLOR, STOPLIGHT_DIM, STOPLIGHT_LIT, TITLE_BACKGROUND, TITLE_TEXT, score_panel_background};
 
 pub const GAME_WIDTH: usize = 80;
 pub const GAME_HEIGHT: usize = 24;
@@ -1015,12 +1015,18 @@ impl<S: Clone + PartialEq + 'static> Game<S> {
         let stem_height = rng().random_range(2..=7) as isize;
         let top_y = 21 - (FLOWER_BUD_HEIGHT as isize + stem_height);
 
-        let bud = FlowerBud::<S>::default();
+        let bud = FlowerBud::<S>::new(FlowerBudOptions {
+            colors: FLOWER_BUD_COLORS,
+            fg: FLOWER_BUD_FG,
+            ..Default::default()
+        });
         bud.x(x).y(top_y);
         self.add(bud);
 
         let stem = FlowerStem::<S>::new(FlowerStemOptions {
             height: stem_height as usize,
+            stem_color: FLOWER_STEM,
+            leaf_color: FLOWER_LEAF,
         });
         stem.x(x + 1).y(top_y + FLOWER_BUD_HEIGHT as isize);
         self.add(stem);

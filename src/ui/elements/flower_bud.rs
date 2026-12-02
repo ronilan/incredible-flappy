@@ -5,8 +5,6 @@ use incredible_macros_decl::element;
 use rand::rng;
 use rand::seq::IndexedRandom;
 
-use crate::ui::theme;
-
 pub const FLOWER_BUD_WIDTH: usize = 5;
 pub const FLOWER_BUD_HEIGHT: usize = 5;
 
@@ -15,6 +13,8 @@ pub struct FlowerBudOptions {
     pub width: usize,
     pub height: usize,
     pub color: Option<u8>,
+    pub colors: [u8; 4],
+    pub fg: u8,
 }
 
 impl Default for FlowerBudOptions {
@@ -23,6 +23,8 @@ impl Default for FlowerBudOptions {
             width: FLOWER_BUD_WIDTH,
             height: FLOWER_BUD_HEIGHT,
             color: None,
+            colors: [0; 4],
+            fg: 0,
         }
     }
 }
@@ -38,7 +40,7 @@ impl<S: Clone + PartialEq> FlowerBud<S> {
     pub fn base_color(&self) -> u8 {
         self.options
             .color
-            .unwrap_or(theme::FLOWER_BUD_COLORS[0])
+            .unwrap_or(self.options.colors[0])
     }
 
     pub fn new(options: FlowerBudOptions) -> Self {
@@ -48,9 +50,9 @@ impl<S: Clone + PartialEq> FlowerBud<S> {
         let width = el.options.width;
         let height = el.options.height;
         let base = el.options.color.unwrap_or_else(|| {
-            *theme::FLOWER_BUD_COLORS
+            *el.options.colors
                 .choose(&mut rng())
-                .unwrap_or(&theme::FLOWER_BUD_COLORS[0])
+                .unwrap_or(&el.options.colors[0])
         });
         el.options.color = Some(base);
         let color = base as i16;
@@ -73,7 +75,7 @@ impl<S: Clone + PartialEq> FlowerBud<S> {
             col.width(1)
                 .height(col_h)
                 .fill(Some(FillKind::Custom(fill)))
-                .color(Some(Color::Ansi(theme::FLOWER_BUD_FG)))
+                .color(Some(Color::Ansi(el.options.fg)))
                 .background(Some(Color::Ansi(bg)))
                 .x(el.get_x() + index as isize)
                 .y(el.get_y() + (height - h) as isize);

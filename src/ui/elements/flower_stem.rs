@@ -6,20 +6,22 @@ use incredible_macros_decl::element;
 use rand::Rng;
 use rand::rng;
 
-use crate::ui::theme;
-
 pub const FLOWER_STEM_WIDTH: usize = 3;
 pub const FLOWER_STEM_HEIGHT: usize = 6;
 
 #[derive(Clone, Debug)]
 pub struct FlowerStemOptions {
     pub height: usize,
+    pub stem_color: u8,
+    pub leaf_color: u8,
 }
 
 impl Default for FlowerStemOptions {
     fn default() -> Self {
         Self {
             height: FLOWER_STEM_HEIGHT,
+            stem_color: 0,
+            leaf_color: 0,
         }
     }
 }
@@ -48,7 +50,7 @@ impl<S: Clone + PartialEq> FlowerStem<S> {
             .width(1)
             .height(el.options.height)
             .fill(Some(FillKind::Custom(' ')))
-            .background(Some(Color::Ansi(theme::FLOWER_STEM)))
+            .background(Some(Color::Ansi(el.options.stem_color)))
             .x(el.get_x() + 1)
             .y(el.get_y());
         el.add(middle);
@@ -61,7 +63,7 @@ impl<S: Clone + PartialEq> FlowerStem<S> {
             leaf.width(1)
                 .height(rng().random_range(2..=3))
                 .fill(Some(FillKind::Custom(' ')))
-                .background(Some(Color::Ansi(theme::FLOWER_LEAF)))
+                .background(Some(Color::Ansi(el.options.leaf_color)))
                 .x(el.get_x() + dx)
                 .y(mid_y + rng().random_range(-1i32..=1i32) as isize);
             el.add(leaf);
