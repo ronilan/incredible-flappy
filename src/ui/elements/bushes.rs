@@ -2,6 +2,7 @@ use incredible::*;
 use incredible_macros_decl::element;
 
 use crate::ui::elements::{Bush, BushOptions};
+use crate::ui::theme::{BUSH_BACKGROUND, BUSH_COLOR};
 
 pub const BUSHES_WIDTH: usize = 80;
 pub const BUSHES_HEIGHT: usize = 2;
@@ -17,8 +18,8 @@ impl Default for BushesOptions {
     fn default() -> Self {
         Self {
             width: BUSHES_WIDTH,
-            bush_background: crate::ui::theme::BUSH_BACKGROUND,
-            bush_color: crate::ui::theme::BUSH_COLOR,
+            bush_background: BUSH_BACKGROUND,
+            bush_color: BUSH_COLOR,
         }
     }
 }
