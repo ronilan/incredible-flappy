@@ -27,7 +27,7 @@ impl PlatformOutput for MockOutput {
 /// Installs the mock platform and pins time for a deterministic test.
 pub fn init_tests() {
     Platform::set_output_provider(MockOutput);
-    Globals::set_now(|| 0.0);
+    Platform::set_now(|| 0.0);
 }
 
 #[allow(dead_code)] // only some test binaries build key events

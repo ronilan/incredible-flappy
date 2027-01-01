@@ -37,7 +37,7 @@ impl PlatformOutput for ImagesOutput {
 
 #[test]
 fn kitty_hint_click_toggles_kitty() {
-    Globals::set_now(|| 0.0);
+    Platform::set_now(|| 0.0);
     Platform::set_output_provider(ImagesOutput);
 
     let home = std::env::temp_dir().join(format!("flappy-kitty-{}", std::process::id()));

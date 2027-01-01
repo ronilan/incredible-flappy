@@ -263,7 +263,7 @@ fn start_countdown(el: &App<State>, state: &mut State) {
         game.reset();
     }
     state.countdown = 3;
-    state.countdown_at = Globals::now();
+    state.countdown_at = Platform::now();
     for game in selected_games(el, state) {
         for light in game.elements.dcot_w::<elements::Stoplight<State>, _>(|e| {
             e.get_handle() == "stoplight"
@@ -676,8 +676,8 @@ pub fn build() -> App<State> {
     }).on_loop(|el, state, _event| {
         if state.phase == Phase::Ready {
             // Countdown ticks down in whole seconds, then we fly.
-            if Globals::now() - state.countdown_at >= 1000.0 {
-                state.countdown_at = Globals::now();
+            if Platform::now() - state.countdown_at >= 1000.0 {
+                state.countdown_at = Platform::now();
                 if state.countdown > 1 {
                     state.countdown -= 1;
                 } else {

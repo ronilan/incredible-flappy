@@ -44,7 +44,7 @@ fn key_event_k() -> EventKey {
 
 #[test]
 fn app_key_k_toggles_kitty() {
-    Globals::set_now(|| 0.0);
+    Platform::set_now(|| 0.0);
     Platform::set_output_provider(ImagesOutput);
 
     let home = std::env::temp_dir().join(format!("flappy-app-{}-{}", std::process::id(), 1));

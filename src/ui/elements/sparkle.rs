@@ -20,7 +20,7 @@ element! {
     pub struct Sparkle<S> {
       options: SparkleOptions = SparkleOptions::default(),
       internal_state: SparkleState = SparkleState::default(),
-      created: RefCell<f64> = RefCell::new(Globals::now()),
+      created: RefCell<f64> = RefCell::new(Platform::now()),
     }
 }
 
